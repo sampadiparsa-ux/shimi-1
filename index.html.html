@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمایشگاه عناصر و ترکیب‌ها | پارسا</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e31;--panel2:#17263d;--line:#2b3d58;--text:#edf4ff;--muted:#a9bad1;--accent:#48d6b2;--accent2:#65a9ff;--alkali:#743b4d;--alkaline:#805d36;--transition:#285b78;--post:#416b65;--metalloid:#63713d;--nonmetal:#315f49;--halogen:#65508c;--noble:#3d5791;--lanth:#75508a;--act:#8a4e68}
+body[data-theme="light"]{--bg:#edf2f8;--panel:#ffffff;--panel2:#e4ebf5;--line:#c7d3e3;--text:#17243a;--muted:#53647b;--accent:#087e68;--accent2:#286bc1;--alkali:#efb9c5;--alkaline:#f4d2a4;--transition:#afd8ee;--post:#b8e2d8;--metalloid:#d7e5a9;--nonmetal:#b9e0c5;--halogen:#d8c8f1;--noble:#b9cff5;--lanth:#e4c6ed;--act:#edc2d7}
+body[data-theme="ocean"]{--bg:#061b2a;--panel:#0c2b40;--panel2:#123a52;--line:#286078;--text:#e7f8ff;--muted:#a8d0df;--accent:#56e0d0;--accent2:#6ebcff;--alkali:#7c455f;--alkaline:#8a693e;--transition:#176b91;--post:#267e76;--metalloid:#738343;--nonmetal:#23765e;--halogen:#695a9b;--noble:#345c9b;--lanth:#81549e;--act:#9a526f}
+body[data-theme="forest"]{--bg:#101d17;--panel:#1b3025;--panel2:#274333;--line:#486a52;--text:#f0fff2;--muted:#b8d2bb;--accent:#a3e68a;--accent2:#e0c66d;--alkali:#82505a;--alkaline:#8a7041;--transition:#396c76;--post:#397c5c;--metalloid:#778b3e;--nonmetal:#347b4d;--halogen:#655c8b;--noble:#3d638c;--lanth:#805a87;--act:#98556a}
+body[data-theme="violet"]{--bg:#171226;--panel:#251d3d;--panel2:#342a51;--line:#554575;--text:#f7f0ff;--muted:#cbbde0;--accent:#d5a6ff;--accent2:#83c6ff;--alkali:#81465e;--alkaline:#80613d;--transition:#3f6488;--post:#3d7c79;--metalloid:#788244;--nonmetal:#39765c;--halogen:#7656a5;--noble:#4e669e;--lanth:#8d5ca8;--act:#a65383}
+body[data-theme="sunset"]{--bg:#261713;--panel:#3a241e;--panel2:#4b3028;--line:#795044;--text:#fff4ed;--muted:#e2c1b1;--accent:#ffbd79;--accent2:#ff8b89;--alkali:#99505b;--alkaline:#9a7040;--transition:#3e7088;--post:#4d8375;--metalloid:#81864b;--nonmetal:#45745a;--halogen:#79619c;--noble:#4d6b9c;--lanth:#94608a;--act:#a75872}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,var(--panel2),var(--bg) 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8;transition:background .2s,color .2s}
+header{text-align:center;padding:28px 16px 18px}h1{margin:0;font-size:clamp(24px,4vw,36px)}header p{color:var(--muted);margin:8px auto;max-width:760px}.header-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px auto 0}.header-tools label{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);padding:7px 10px;border-radius:11px;color:var(--muted);font-size:13px}.header-tools input,.header-tools select{max-width:210px;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:7px 9px;border-radius:8px;font:inherit}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px 20px}button,.tab{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px}button:hover,.tab.active{border-color:var(--accent);background:var(--panel)}
+main{max-width:1450px;margin:auto;padding:0 14px 40px}.section{display:none}.section.active{display:block}.panel{background:linear-gradient(145deg,var(--panel),var(--bg));border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 12px 35px #0002}h2{margin:0 0 8px;color:var(--accent)}.hint{color:var(--muted);font-size:14px;margin-top:0}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.controls input,.controls select{flex:1;min-width:180px;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:10px;font:inherit}
+.periodic-wrap{overflow-x:auto;padding-bottom:8px}.periodic{display:grid;grid-template-columns:repeat(18,minmax(52px,1fr));grid-auto-rows:76px;gap:5px;min-width:1040px;padding:5px;direction:ltr}.element{min-width:0;padding:4px 2px;border-radius:9px;border:1px solid #ffffff35;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;transition:.15s;direction:rtl;color:#fff;position:relative}.element:hover{outline:2px solid var(--accent);transform:translateY(-2px);z-index:2}.element b{font-size:19px;line-height:1.25;direction:ltr}.element small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.element em{font-size:10px;font-style:normal}.element .mass-mini{font-size:9px;opacity:.85}.alkali{background:var(--alkali)}.alkaline{background:var(--alkaline)}.transition{background:var(--transition)}.post{background:var(--post)}.metalloid{background:var(--metalloid)}.nonmetal{background:var(--nonmetal)}.halogen{background:var(--halogen)}.noble{background:var(--noble)}.lanth{background:var(--lanth)}.act{background:var(--act)}.unknown{background:#465267}.row-label{grid-row:auto;grid-column:1 / span 3;display:flex;justify-content:center;align-items:center;text-align:center;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:12px;background:var(--panel2);direction:rtl;padding:4px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.legend span{font-size:12px;padding:4px 9px;border-radius:8px;color:white}.detail{min-height:140px}.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.fact{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}.fact small{display:block;color:var(--muted)}.fact strong{font-size:16px}.compound-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.result{background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:12px;min-height:170px}.formula{font-size:30px;color:var(--accent);font-weight:bold;direction:ltr;text-align:center;padding:8px}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:right}th{color:var(--accent)}.note{background:var(--panel2);border-right:4px solid var(--accent2);padding:10px 12px;border-radius:8px;color:var(--text);font-size:13px;margin-top:12px}.status{font-size:13px;color:var(--muted);margin-top:8px}.source-link{color:var(--accent2);direction:ltr;display:inline-block}.sample{padding:7px 11px}.period-note{font-size:12px;color:var(--muted);margin:4px 0 12px}
+@media(max-width:700px){.compound-layout{grid-template-columns:1fr}.periodic{grid-auto-rows:68px}.element b{font-size:17px}}
+
+/* Local offline scenery-like theme backgrounds */
+body[data-theme="forest"]{background-image:linear-gradient(180deg,#071b16b8,#071b16d9),radial-gradient(ellipse at 50% 110%,#789b50 0,transparent 40%),linear-gradient(120deg,#10291c,#496344);background-attachment:fixed}
+body[data-theme="sunset"]{background-image:radial-gradient(circle at 78% 22%,#ffe1a1 0 6%,#f28c60 7% 17%,transparent 18%),linear-gradient(180deg,#65405f,#e88d65 56%,#34243b);background-attachment:fixed}
+body[data-theme="ocean"]{background-image:repeating-linear-gradient(172deg,transparent 0 34px,#55d5e322 36px 40px),linear-gradient(180deg,#0b5674,#087f98 58%,#062b49);background-attachment:fixed}
+body[data-theme="night"]{background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 32% 43%,#b8d9ff 45%,transparent 60%),radial-gradient(2px 2px at 70% 20%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 88% 62%,#b8d9ff 45%,transparent 60%),radial-gradient(ellipse at 70% 30%,#4a367b66,transparent 35%),linear-gradient(145deg,#080e27,#101a39 55%,#070d20);background-attachment:fixed}
+.mohs-scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.mineral-card{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:13px;padding:10px;display:flex;align-items:center;gap:10px;text-align:right;min-height:84px;cursor:pointer}
+.mineral-card.active{border:2px solid var(--accent);box-shadow:0 0 0 2px #48d6b222}
+.mineral-card svg{width:58px;height:58px;flex:none}.mineral-card .mohs-mineral-thumb{width:58px;height:58px;flex:none;object-fit:contain;background:var(--panel2);border-radius:8px}.mohs-detail-photo{width:100%;max-width:300px;height:210px;object-fit:contain;background:var(--panel2);border-radius:10px}
+.mineral-detail-grid{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:16px;align-items:center}
+.crystal-large{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;place-items:center;min-height:220px}
+.crystal-large svg{width:min(100%,290px);height:220px}
+.hardness-number{font-size:26px;color:var(--accent);font-weight:bold}
+.molecule-panel{margin-top:16px}
+.molecule-view{min-height:220px;display:flex;align-items:center;justify-content:center;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.molecule-view svg{width:min(100%,620px);height:auto;max-height:300px}
+@media(max-width:650px){.mineral-detail-grid{grid-template-columns:1fr}}
+
+
+/* 200-mineral searchable photo catalog */
+.mineral-search-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.15fr);gap:14px;align-items:start}
+.mineral-search-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:9px;max-height:610px;overflow:auto;padding:2px}
+.mineral-search-card{display:flex;flex-direction:column;align-items:stretch;text-align:right;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);cursor:pointer;min-width:0}
+.mineral-search-card.active{outline:2px solid var(--accent);background:var(--panel2)}
+.mineral-search-card img{width:100%;height:92px;object-fit:contain;background:var(--panel2);border-radius:8px}
+.mineral-search-card .mineral-thumb-empty{height:92px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.mineral-search-detail{min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:10px}
+.mineral-search-detail img{width:100%;height:245px;object-fit:contain;background:var(--panel2);border-radius:10px}
+.mineral-search-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.mineral-search-progress{height:9px;border-radius:9px;background:var(--panel2);overflow:hidden;margin:8px 0}
+.mineral-search-progress>div{height:100%;width:0;background:var(--accent);transition:width .2s}
+.mineral-search-links{font-size:12px;line-height:1.9;color:var(--muted)}
+.mineral-search-links a{color:var(--accent2)}
+.mineral-class-mini{display:block;font-size:10px;line-height:1.5;color:var(--accent);margin-top:2px}
+.mineral-group-chip{display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--accent);font-size:12px;font-weight:bold}
+.mineral-class-note{margin-top:12px}
+@media(max-width:760px){.mineral-search-layout{grid-template-columns:1fr}.mineral-search-detail{position:static}.mineral-search-list{max-height:420px}}
+
+
+/* Fully offline, locally generated mineral specimen illustrations */
+.mineral-search-card .mineral-art-thumb{display:block;width:100%;height:92px;border-radius:8px;background:var(--panel2);overflow:hidden}
+.mineral-search-detail .mineral-large-art{width:100%;height:auto;min-height:190px;border-radius:12px;overflow:hidden;background:var(--panel2);margin:8px 0 12px}
+.mineral-search-detail .mineral-art-large{display:block;width:100%;height:auto;max-height:290px}
+.mineral-card .mohs-mineral-thumb{background:var(--panel2)}
+
+
+/* Mohs section: visible offline mineral art */
+.mineral-card .mineral-art-thumb{width:58px;height:58px;flex:none;display:block}
+#mineralDetail .crystal-large .mineral-art-large{width:min(100%,290px);height:220px;display:block}
+
+
+/* Interactive Bohr-style atom model */
+.atom-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(240px,1fr);gap:14px;align-items:center;margin-top:16px}
+.atom-visual-card,.atom-info-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.atom-svg{display:block;width:100%;max-width:390px;height:auto;margin:0 auto;overflow:visible}
+.atom-svg .shell-ring{fill:none;stroke:var(--line);stroke-width:1.6;opacity:.95}
+.atom-svg .electron-dot{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
+.atom-svg .nucleus{fill:var(--accent2);stroke:var(--text);stroke-width:1.5}
+.atom-svg .nucleus-symbol{fill:#fff;font-family:Tahoma,Arial,sans-serif;font-weight:bold;text-anchor:middle;dominant-baseline:middle}
+.atom-svg .nucleus-number{fill:#fff;font-family:Tahoma,Arial,sans-serif;font-size:8px;text-anchor:middle}
+.atom-shell-summary{font-size:clamp(20px,3vw,28px);font-weight:bold;letter-spacing:1px;direction:ltr;text-align:center;color:var(--accent);padding:4px 0 10px}
+.shell-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}
+.shell-chip{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:5px 9px;font-size:12px;color:var(--text)}
+.shell-chip b{color:var(--accent);direction:ltr;display:inline-block;margin-right:4px}
+.atom-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.atom-stats .fact{padding:9px}
+.atom-caption{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 0}
+.atom-info-card h3{margin:0 0 8px;color:var(--accent)}
+.atom-config{direction:ltr;text-align:center;overflow-wrap:anywhere;font-weight:bold;color:var(--accent2);padding:8px;background:var(--panel2);border-radius:9px}
+.atom-science-note{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.8}
+@media(max-width:700px){.atom-layout{grid-template-columns:1fr}.atom-svg{max-width:340px}}
+
+</style>
+</head>
+<body>
+<header>
+<h1 id="siteTitle">آزمایشگاه شیمی پارسا</h1>
+<p>جدول تناوبی استاندارد و شناسایی آفلاین فرمول‌ها و ترکیب‌های شیمیایی</p><p class="status">● کاملاً آفلاین؛ بدون نیاز به اینترنت</p>
+<div class="header-tools">
+<label>نام دلخواه سایت <input id="siteNameInput" value="آزمایشگاه شیمی پارسا" maxlength="45"></label>
+<label>قالب رنگی <select id="themeSelect"><option value="night">شب علمی</option><option value="light">روشن</option><option value="ocean">اقیانوسی</option><option value="forest">جنگلی</option><option value="violet">بنفش</option><option value="sunset">غروب</option></select></label>
+</div>
+</header>
+<nav>
+<button class="tab active" data-target="periodicSection">جدول تناوبی</button>
+<button class="tab" data-target="compoundSection">شناخت ترکیب‌ها</button>
+<button class="tab" data-target="mineralSection">کانی‌ها و سختی موهس</button>
+</nav>
+<main>
+<section id="periodicSection" class="section active">
+<div class="panel">
+<h2>جدول تناوبی عناصر</h2>
+<p class="hint">جایگاه عناصر مطابق گروه‌ها و دوره‌های جدول تناوبی استاندارد تنظیم شده است. روی هر خانه کلیک کن تا شناسنامهٔ علمی عنصر را ببینی.</p>
+<div class="controls"><input id="elementSearch" placeholder="جست‌وجوی نام، نماد یا عدد اتمی..."></div>
+<div class="legend">
+<span class="alkali">فلز قلیایی</span><span class="alkaline">قلیایی خاکی</span><span class="transition">فلز واسطه</span><span class="post">فلز پس‌واسطه</span><span class="metalloid">شبه‌فلز</span><span class="nonmetal">نافلز</span><span class="halogen">هالوژن</span><span class="noble">گاز نجیب</span><span class="lanth">لانتانید</span><span class="act">اکتینید</span>
+</div>
+<div class="period-note">ردیف‌های لانتانید و اکتینید در پایین جدول، جداگانه و هم‌راستا با جدول اصلی نمایش داده شده‌اند.</div><div class="periodic-wrap"><div id="periodic" class="periodic"></div></div>
+</div>
+<div class="panel detail" id="elementDetail"><h2>اطلاعات عنصر</h2><p class="hint">برای شروع، یکی از عناصر جدول را انتخاب کن.</p></div>
+</section>
+<section id="compoundSection" class="section">
+<div class="panel">
+<h2>شناخت ترکیب‌ها و فرمول‌های شیمیایی</h2>
+<p class="hint">نام یکی از مواد موجود در فهرست داخلی یا فرمول شیمیایی آن را وارد کن. این برنامه کاملاً آفلاین است و به اینترنت یا API متصل نمی‌شود.</p>
+<div class="controls">
+<input id="compoundInput" placeholder="مثلاً آب، نمک، گلوکز، H2O یا Ca(OH)2">
+<button id="analyzeBtn">بررسی ترکیب</button>
+</div>
+<div class="compound-layout">
+<div class="result" id="compoundInfo"><h3>نتیجهٔ بررسی</h3><p class="hint">پس از وارد کردن نام یا فرمول، اطلاعات اینجا نمایش داده می‌شود.</p></div>
+<div class="result" id="compoundParts"><h3>اجزای تشکیل‌دهنده</h3><p class="hint">نماد و تعداد اتم‌های هر عنصر در این بخش نشان داده می‌شود.</p></div>
+</div>
+<div class="panel molecule-panel"><h2>نمایش شکل ترکیب</h2><p class="hint">مدل شماتیک اتم‌ها و پیوندها؛ شکل و زاویه‌ها برای آموزش ساده‌سازی شده‌اند.</p><div id="moleculeView" class="molecule-view"><p class="hint">ابتدا یک ترکیب را بررسی کن.</p></div></div>
+<div class="note">نکتهٔ علمی: هیچ فهرست ثابتی شامل تمام ترکیب‌های ممکن وجود ندارد. نام مواد از فهرست داخلی برنامه جست‌وجو می‌شود و فرمول‌های معتبر را می‌توان بدون اینترنت وارد کرد. فرمول شیمیایی به‌تنهایی همیشه ساختار، نوع پیوند یا شکل فضایی ماده را مشخص نمی‌کند.</div><div id="lookupStatus" class="status" aria-live="polite"></div>
+</div>
+<div class="panel">
+<h2>چند نمونه برای آزمایش</h2>
+<div class="controls">
+<button class="sample" data-value="آب">آب</button><button class="sample" data-value="نمک">نمک خوراکی</button><button class="sample" data-value="دی‌اکسید کربن">دی‌اکسید کربن</button><button class="sample" data-value="آمونیاک">آمونیاک</button><button class="sample" data-value="گلوکز">گلوکز</button><button class="sample" data-value="H2SO4">H₂SO₄</button><button class="sample" data-value="آب اکسیژنه">آب اکسیژنه</button><button class="sample" data-value="کافئین">کافئین</button><button class="sample" data-value="سدیم هیدروکسید">سدیم هیدروکسید</button>
+</div>
+</div>
+</section>
+
+<section id="mineralSection" class="section">
+ <div class="panel">
+  <h2>کانی‌ها بر اساس مقیاس سختی موهس</h2>
+  <p class="hint">کانی‌ها از سختی ۱ تا ۱۰ مرتب شده‌اند. هر کانی را انتخاب کن تا شکل بلوری شماتیک و اطلاعات علمی آن را ببینی.</p>
+  <div id="mohsScale" class="mohs-scale"></div>
+ </div>
+ <div class="panel" id="mineralDetail"><h2>اطلاعات کانی</h2><p class="hint">یک کانی را انتخاب کن.</p></div>
+ <div class="note">مقیاس موهس، سختی خراش‌پذیری نسبی را نشان می‌دهد و خطی نیست. تصویرهای رنگی آموزشی کانی‌ها به‌صورت داخلی ساخته می‌شوند و بدون اینترنت نمایش داده می‌شوند. آزبست گروهی از الیاف معدنی خطرناک است؛ الیاف آن را نباید تنفس یا نمونهٔ واقعی را دستکاری کرد.</div>
+
+  <div class="panel" id="mineralSearchPanel">
+   <h2>جستجوگر ۲۰۲ کانی</h2>
+   <p class="hint">نام فارسی، نام انگلیسی یا فرمول شیمیایی را جستجو کن. با انتخاب هر کانی، تصویرسازی رنگیِ نزدیک به شکل و رنگ طبیعی آن و اطلاعات علمی نمایش داده می‌شود.</p>
+   <div class="controls">
+    <input id="mineralSearchInput" type="search" placeholder="مثلاً آزبست، کوارتز، Quartz یا SiO₂">
+   </div>
+   <div class="status" id="mineralSearchCount">۲۰۲ کانی در فهرست</div>
+   <div class="status">تصویرهای رنگی به‌صورت SVG داخل همین فایل ساخته می‌شوند؛ برای نمایش آن‌ها به اینترنت یا ذخیره‌سازی جداگانه نیاز نیست.</div>
+   <div class="mineral-search-layout">
+    <div class="mineral-search-list" id="mineralSearchList"></div>
+    <div class="mineral-search-detail" id="mineralSearchDetail"><h3>یک کانی را انتخاب کن</h3><p class="hint">در این بخش تصویر رنگی آموزشی، فرمول، سختی موهس (در صورت گزارش‌شدن) و توضیح علمی نمایش داده می‌شود.</p></div>
+   </div>
+   <div class="note">این نسخه کاملاً آفلاین است. تصویرهای رنگی، طرح‌های آموزشیِ اختصاصی هستند که در خود فایل HTML ساخته می‌شوند؛ آن‌ها عکس واقعی موزه‌ای یا آزمایشگاهی نیستند. برای آزبست، تصویر فقط نمایشی است و نباید با نمونهٔ واقعی تماس داشت.</div>
+  </div>
+
+</section>
+
+</main>
+<script>
+const raw = [
+[1,"H","هیدروژن","نافلز","1.008","1","1s¹","گازی بی‌رنگ و سبک؛ در آب و بسیاری از ترکیب‌های آلی وجود دارد."],
+[2,"He","هلیم","گاز نجیب","4.0026","18","1s²","گازی نجیب و بسیار کم‌واکنش؛ در بالن‌های علمی و سرمایش کاربرد دارد."],
+[3,"Li","لیتیم","فلز قلیایی","6.94","1","[He] 2s¹","فلزی سبک که در باتری‌های قابل شارژ کاربرد دارد."],
+[4,"Be","بریلیم","قلیایی خاکی","9.0122","2","[He] 2s²","فلزی سبک و سخت؛ ترکیب‌های آن باید با احتیاط صنعتی بررسی شوند."],
+[5,"B","بور","شبه‌فلز","10.81","13","[He] 2s² 2p¹","شبه‌فلزی مهم در شیشه‌های مقاوم و مواد پیشرفته."],
+[6,"C","کربن","نافلز","12.011","14","[He] 2s² 2p²","عنصر پایهٔ شیمی آلی؛ در الماس، گرافیت و جانداران وجود دارد."],
+[7,"N","نیتروژن","نافلز","14.007","15","[He] 2s² 2p³","بخش عمدهٔ هوای زمین را تشکیل می‌دهد و در پروتئین‌ها وجود دارد."],
+[8,"O","اکسیژن","نافلز","15.999","16","[He] 2s² 2p⁴","برای تنفس بسیاری از جانداران و واکنش‌های سوختن ضروری است."],
+[9,"F","فلوئور","هالوژن","18.998","17","[He] 2s² 2p⁵","نافلزی بسیار واکنش‌پذیر؛ ترکیب‌های کنترل‌شدهٔ آن در مواد گوناگون کاربرد دارند."],
+[10,"Ne","نئون","گاز نجیب","20.180","18","[He] 2s² 2p⁶","گاز نجیب که در برخی تابلوهای روشنایی استفاده می‌شود."],
+[11,"Na","سدیم","فلز قلیایی","22.990","1","[Ne] 3s¹","فلزی واکنش‌پذیر؛ یون سدیم در عملکرد عصب و تعادل مایعات بدن نقش دارد."],
+[12,"Mg","منیزیم","قلیایی خاکی","24.305","2","[Ne] 3s²","در آلیاژهای سبک و نیز در کلروفیل گیاهان وجود دارد."],
+[13,"Al","آلومینیوم","فلز پس‌واسطه","26.982","13","[Ne] 3s² 3p¹","فلزی سبک و مقاوم در برابر خوردگی؛ در حمل‌ونقل و بسته‌بندی کاربرد دارد."],
+[14,"Si","سیلیسیم","شبه‌فلز","28.085","14","[Ne] 3s² 3p²","عنصر مهم در نیمه‌رساناها و ساخت تراشه‌های الکترونیکی."],
+[15,"P","فسفر","نافلز","30.974","15","[Ne] 3s² 3p³","در DNA، ATP و استخوان‌ها وجود دارد."],
+[16,"S","گوگرد","نافلز","32.06","16","[Ne] 3s² 3p⁴","در برخی پروتئین‌ها و تولید اسید سولفوریک کاربرد دارد."],
+[17,"Cl","کلر","هالوژن","35.45","17","[Ne] 3s² 3p⁵","در ترکیب‌های ضدعفونی‌کنندهٔ آب و نمک خوراکی وجود دارد."],
+[18,"Ar","آرگون","گاز نجیب","39.948","18","[Ne] 3s² 3p⁶","گاز نجیب و کم‌واکنش؛ در لامپ‌ها و جوشکاری کاربرد دارد."],
+[19,"K","پتاسیم","فلز قلیایی","39.098","1","[Ar] 4s¹","یون پتاسیم برای کارکرد سلول‌ها و پیام‌رسانی عصبی مهم است."],
+[20,"Ca","کلسیم","قلیایی خاکی","40.078","2","[Ar] 4s²","برای استحکام استخوان و دندان و عملکرد ماهیچه‌ها ضروری است."],
+[21,"Sc","اسکاندیم","فلز واسطه","44.956","3","[Ar] 3d¹ 4s²","در برخی آلیاژهای سبک و تجهیزات ویژه به کار می‌رود."],
+[22,"Ti","تیتانیم","فلز واسطه","47.867","4","[Ar] 3d² 4s²","فلزی مقاوم و سبک؛ در تجهیزات پزشکی و هوافضا کاربرد دارد."],
+[23,"V","وانادیم","فلز واسطه","50.942","5","[Ar] 3d³ 4s²","برای افزایش استحکام بعضی فولادها استفاده می‌شود."],
+[24,"Cr","کروم","فلز واسطه","51.996","6","[Ar] 3d⁵ 4s¹","در آبکاری و ساخت فولاد زنگ‌نزن کاربرد دارد."],
+[25,"Mn","منگنز","فلز واسطه","54.938","7","[Ar] 3d⁵ 4s²","در تولید فولاد و برخی باتری‌ها استفاده می‌شود."],
+[26,"Fe","آهن","فلز واسطه","55.845","8","[Ar] 3d⁶ 4s²","فلزی پرکاربرد در سازه‌ها؛ در هموگلوبین خون نیز وجود دارد."],
+[27,"Co","کبالت","فلز واسطه","58.933","9","[Ar] 3d⁷ 4s²","در آلیاژها، رنگ‌دانه‌ها و برخی باتری‌ها کاربرد دارد."],
+[28,"Ni","نیکل","فلز واسطه","58.693","10","[Ar] 3d⁸ 4s²","در فولاد زنگ‌نزن و پوشش‌های فلزی استفاده می‌شود."],
+[29,"Cu","مس","فلز واسطه","63.546","11","[Ar] 3d¹⁰ 4s¹","رسانای خوب برق و گرما؛ در سیم‌کشی کاربرد فراوان دارد."],
+[30,"Zn","روی","فلز واسطه","65.38","12","[Ar] 3d¹⁰ 4s²","برای گالوانیزه‌کردن آهن و عملکرد آنزیم‌های بدن مهم است."],
+[31,"Ga","گالیم","فلز پس‌واسطه","69.723","13","[Ar] 3d¹⁰ 4s² 4p¹","در نیمه‌رساناها و قطعات نوری کاربرد دارد."],
+[32,"Ge","ژرمانیم","شبه‌فلز","72.630","14","[Ar] 3d¹⁰ 4s² 4p²","شبه‌فلز مورد استفاده در برخی قطعات الکترونیکی و اپتیکی."],
+[33,"As","آرسنیک","شبه‌فلز","74.922","15","[Ar] 3d¹⁰ 4s² 4p³","شبه‌فلز سمی که کاربردهای صنعتی آن نیازمند کنترل دقیق است."],
+[34,"Se","سلنیم","نافلز","78.971","16","[Ar] 3d¹⁰ 4s² 4p⁴","در مقدار بسیار کم برای برخی کارکردهای زیستی ضروری است."],
+[35,"Br","برم","هالوژن","79.904","17","[Ar] 3d¹⁰ 4s² 4p⁵","نافلزی مایع در دمای اتاق؛ ترکیب‌های آن در صنایع شیمیایی کاربرد دارند."],
+[36,"Kr","کریپتون","گاز نجیب","83.798","18","[Ar] 3d¹⁰ 4s² 4p⁶","گاز نجیب مورد استفاده در برخی لامپ‌ها و سامانه‌های نوری."],
+[37,"Rb","روبیدیم","فلز قلیایی","85.468","1","[Kr] 5s¹","فلزی بسیار واکنش‌پذیر؛ در پژوهش‌های فیزیک اتمی کاربرد دارد."],
+[38,"Sr","استرانسیم","قلیایی خاکی","87.62","2","[Kr] 5s²","برخی نمک‌های آن رنگ قرمز درخشان ایجاد می‌کنند."],
+[39,"Y","ایتریم","فلز واسطه","88.906","3","[Kr] 4d¹ 5s²","در مواد پیشرفته، لیزرها و فسفرهای نمایشگر کاربرد دارد."],
+[40,"Zr","زیرکونیم","فلز واسطه","91.224","4","[Kr] 4d² 5s²","در برابر خوردگی مقاوم است و در صنایع هسته‌ای کاربرد دارد."],
+[41,"Nb","نیوبیم","فلز واسطه","92.906","5","[Kr] 4d⁴ 5s¹","در آلیاژهای مقاوم و ابررساناها استفاده می‌شود."],
+[42,"Mo","مولیبدن","فلز واسطه","95.95","6","[Kr] 4d⁵ 5s¹","به افزایش مقاومت حرارتی و مکانیکی آلیاژها کمک می‌کند."],
+[43,"Tc","تکنسیم","فلز واسطه","[98]","7","[Kr] 4d⁵ 5s²","عنصری پرتوزا؛ برخی ایزوتوپ‌های آن در تصویربرداری پزشکی کاربرد دارند."],
+[44,"Ru","روتنیم","فلز واسطه","101.07","8","[Kr] 4d⁷ 5s¹","فلزی کمیاب که در کاتالیزورها و آلیاژها استفاده می‌شود."],
+[45,"Rh","رودیم","فلز واسطه","102.91","9","[Kr] 4d⁸ 5s¹","فلزی کمیاب و مقاوم؛ در مبدل‌های کاتالیستی خودرو کاربرد دارد."],
+[46,"Pd","پالادیم","فلز واسطه","106.42","10","[Kr] 4d¹⁰","در کاتالیزورها و برخی تجهیزات الکترونیکی استفاده می‌شود."],
+[47,"Ag","نقره","فلز واسطه","107.87","11","[Kr] 4d¹⁰ 5s¹","رسانای بسیار خوب برق؛ در زیورآلات و تجهیزات الکترونیکی کاربرد دارد."],
+[48,"Cd","کادمیم","فلز واسطه","112.41","12","[Kr] 4d¹⁰ 5s²","فلزی سمی؛ کاربرد آن به‌دلیل خطرهای زیست‌محیطی محدود شده است."],
+[49,"In","ایندیم","فلز پس‌واسطه","114.82","13","[Kr] 4d¹⁰ 5s² 5p¹","در پوشش‌های رسانای شفاف نمایشگرها کاربرد دارد."],
+[50,"Sn","قلع","فلز پس‌واسطه","118.71","14","[Kr] 4d¹⁰ 5s² 5p²","در لحیم‌کاری و پوشش قوطی‌های فلزی استفاده می‌شود."],
+[51,"Sb","آنتیموان","شبه‌فلز","121.76","15","[Kr] 4d¹⁰ 5s² 5p³","شبه‌فلزی که در آلیاژها و مواد بازدارندهٔ شعله کاربرد دارد."],
+[52,"Te","تلوریم","شبه‌فلز","127.60","16","[Kr] 4d¹⁰ 5s² 5p⁴","در برخی مواد نیمه‌رسانا و ترموالکتریک استفاده می‌شود."],
+[53,"I","ید","هالوژن","126.90","17","[Kr] 4d¹⁰ 5s² 5p⁵","برای ساخت هورمون‌های تیروئید به مقدار کم لازم است."],
+[54,"Xe","زنون","گاز نجیب","131.29","18","[Kr] 4d¹⁰ 5s² 5p⁶","گاز نجیب مورد استفاده در لامپ‌های ویژه و پژوهش‌های علمی."],
+[55,"Cs","سزیم","فلز قلیایی","132.91","1","[Xe] 6s¹","در ساعت‌های اتمی برای اندازه‌گیری بسیار دقیق زمان استفاده می‌شود."],
+[56,"Ba","باریم","قلیایی خاکی","137.33","2","[Xe] 6s²","ترکیب سولفات باریم در تصویربرداری پزشکی کاربرد دارد."],
+[57,"La","لانتان","لانتانید","138.91","3","[Xe] 5d¹ 6s²","از عناصر خاکی کمیاب؛ در شیشه‌های اپتیکی و کاتالیزورها کاربرد دارد."],
+[58,"Ce","سریم","لانتانید","140.12","—","[Xe] 4f¹ 5d¹ 6s²","در پولیش شیشه و کاتالیزورها کاربرد دارد."],
+[59,"Pr","پرازئودیمیم","لانتانید","140.91","—","[Xe] 4f³ 6s²","در آهنرباها و شیشه‌های رنگی استفاده می‌شود."],
+[60,"Nd","نئودیمیم","لانتانید","144.24","—","[Xe] 4f⁴ 6s²","برای ساخت آهنرباهای بسیار قوی کاربرد دارد."],
+[61,"Pm","پرومتیم","لانتانید","[145]","—","[Xe] 4f⁵ 6s²","عنصری پرتوزا و کمیاب که بیشتر در پژوهش‌ها بررسی می‌شود."],
+[62,"Sm","ساماریم","لانتانید","150.36","—","[Xe] 4f⁶ 6s²","در آهنرباهای ویژه و برخی کاربردهای هسته‌ای استفاده می‌شود."],
+[63,"Eu","یوروپیم","لانتانید","151.96","—","[Xe] 4f⁷ 6s²","در مواد نورافشان نمایشگرها کاربرد دارد."],
+[64,"Gd","گادولینیم","لانتانید","157.25","—","[Xe] 4f⁷ 5d¹ 6s²","ترکیب‌های مشخص آن به‌عنوان مادهٔ حاجب در MRI کاربرد دارند."],
+[65,"Tb","تربیم","لانتانید","158.93","—","[Xe] 4f⁹ 6s²","در مواد مغناطیسی و نورافشان استفاده می‌شود."],
+[66,"Dy","دیسپروزیم","لانتانید","162.50","—","[Xe] 4f¹⁰ 6s²","برای بهبود عملکرد برخی آهنرباها در دمای بالا کاربرد دارد."],
+[67,"Ho","هولمیم","لانتانید","164.93","—","[Xe] 4f¹¹ 6s²","در برخی لیزرها و آهنرباهای ویژه استفاده می‌شود."],
+[68,"Er","اربیوم","لانتانید","167.26","—","[Xe] 4f¹² 6s²","در تقویت‌کننده‌های نوری فیبرهای مخابراتی کاربرد دارد."],
+[69,"Tm","تولیم","لانتانید","168.93","—","[Xe] 4f¹³ 6s²","عنصری کمیاب که در لیزرها و پژوهش‌ها کاربرد دارد."],
+[70,"Yb","ایتربیم","لانتانید","173.05","—","[Xe] 4f¹⁴ 6s²","در لیزرهای فیبری و پژوهش‌های مواد استفاده می‌شود."],
+[71,"Lu","لوتتیم","لانتانید","174.97","—","[Xe] 4f¹⁴ 5d¹ 6s²","در آشکارسازهای پزشکی و پژوهش‌های هسته‌ای کاربرد دارد."],
+[72,"Hf","هافنیم","فلز واسطه","178.49","4","[Xe] 4f¹⁴ 5d² 6s²","در میله‌های کنترل راکتور و آلیاژهای مقاوم استفاده می‌شود."],
+[73,"Ta","تانتال","فلز واسطه","180.95","5","[Xe] 4f¹⁴ 5d³ 6s²","در قطعات الکترونیکی و تجهیزات پزشکی کاربرد دارد."],
+[74,"W","تنگستن","فلز واسطه","183.84","6","[Xe] 4f¹⁴ 5d⁴ 6s²","نقطهٔ ذوب بسیار بالایی دارد و در ابزارهای مقاوم به گرما استفاده می‌شود."],
+[75,"Re","رنیوم","فلز واسطه","186.21","7","[Xe] 4f¹⁴ 5d⁵ 6s²","در آلیاژهای دما بالا و کاتالیزورها کاربرد دارد."],
+[76,"Os","اسمیم","فلز واسطه","190.23","8","[Xe] 4f¹⁴ 5d⁶ 6s²","فلزی بسیار چگال و کمیاب؛ کاربردهای تخصصی پژوهشی دارد."],
+[77,"Ir","ایریدیم","فلز واسطه","192.22","9","[Xe] 4f¹⁴ 5d⁷ 6s²","فلزی مقاوم به خوردگی و گرما؛ در تجهیزات ویژه استفاده می‌شود."],
+[78,"Pt","پلاتین","فلز واسطه","195.08","10","[Xe] 4f¹⁴ 5d⁹ 6s¹","در کاتالیزورها، تجهیزات آزمایشگاهی و جواهرسازی کاربرد دارد."],
+[79,"Au","طلا","فلز واسطه","196.97","11","[Xe] 4f¹⁴ 5d¹⁰ 6s¹","فلزی کم‌واکنش و رسانا؛ در جواهرات و الکترونیک استفاده می‌شود."],
+[80,"Hg","جیوه","فلز واسطه","200.59","12","[Xe] 4f¹⁴ 5d¹⁰ 6s²","فلزی مایع و سمی؛ استفاده از آن به‌دلیل خطرهای سلامتی محدود شده است."],
+[81,"Tl","تالیم","فلز پس‌واسطه","204.38","13","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹","فلزی بسیار سمی که کاربردهای آن محدود و تخصصی است."],
+[82,"Pb","سرب","فلز پس‌واسطه","207.2","14","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²","فلزی سنگین و سمی؛ تماس با آن برای سلامت زیان‌آور است."],
+[83,"Bi","بیسموت","فلز پس‌واسطه","208.98","15","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³","فلزی سنگین با سمیت کمتر از سرب؛ در آلیاژها و داروسازی کاربرد دارد."],
+[84,"Po","پولونیم","شبه‌فلز","[209]","16","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴","عنصری بسیار پرتوزا و خطرناک که فقط در محیط‌های تخصصی بررسی می‌شود."],
+[85,"At","استاتین","هالوژن","[210]","17","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵","عنصری بسیار کمیاب و پرتوزا."],
+[86,"Rn","رادون","گاز نجیب","[222]","18","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶","گاز پرتوزای طبیعی که ممکن است در ساختمان‌ها تجمع پیدا کند."],
+[87,"Fr","فرانسیم","فلز قلیایی","[223]","1","[Rn] 7s¹","عنصری بسیار کمیاب و پرتوزا."],
+[88,"Ra","رادیم","قلیایی خاکی","[226]","2","[Rn] 7s²","عنصری پرتوزا که امروزه به‌دلیل خطرهای آن کاربرد بسیار محدودی دارد."],
+[89,"Ac","اکتینیم","اکتینید","[227]","3","[Rn] 6d¹ 7s²","عنصری پرتوزا از خانوادهٔ اکتینیدها."],
+[90,"Th","توریم","اکتینید","232.04","—","[Rn] 6d² 7s²","عنصری پرتوزا که در پژوهش‌های انرژی هسته‌ای بررسی می‌شود."],
+[91,"Pa","پروتاکتینیم","اکتینید","231.04","—","[Rn] 5f² 6d¹ 7s²","عنصری پرتوزا و کمیاب."],
+[92,"U","اورانیوم","اکتینید","238.03","—","[Rn] 5f³ 6d¹ 7s²","عنصری پرتوزا که در زمین‌شناسی و فناوری هسته‌ای اهمیت دارد."],
+[93,"Np","نپتونیم","اکتینید","[237]","—","[Rn] 5f⁴ 6d¹ 7s²","عنصری پرتوزا و ساخته‌شده در فرایندهای هسته‌ای."],
+[94,"Pu","پلوتونیم","اکتینید","[244]","—","[Rn] 5f⁶ 7s²","عنصری پرتوزا و بسیار خطرناک که فقط در سامانه‌های تخصصی کنترل‌شده نگهداری می‌شود."],
+[95,"Am","آمریسیم","اکتینید","[243]","—","[Rn] 5f⁷ 7s²","عنصری پرتوزا؛ برخی کاربردهای صنعتی آن نیازمند کنترل‌های سخت‌گیرانه است."],
+[96,"Cm","کوریوم","اکتینید","[247]","—","[Rn] 5f⁷ 6d¹ 7s²","عنصری پرتوزا که در پژوهش‌های علمی استفاده می‌شود."],
+[97,"Bk","برکلیم","اکتینید","[247]","—","[Rn] 5f⁹ 7s²","عنصری مصنوعی و پرتوزا."],
+[98,"Cf","کالیفرنیم","اکتینید","[251]","—","[Rn] 5f¹⁰ 7s²","عنصری مصنوعی و پرتوزا با کاربردهای تخصصی."],
+[99,"Es","اینشتینیم","اکتینید","[252]","—","[Rn] 5f¹¹ 7s²","عنصری مصنوعی و پرتوزا."],
+[100,"Fm","فرمیم","اکتینید","[257]","—","[Rn] 5f¹² 7s²","عنصری مصنوعی و پرتوزا که در پژوهش‌ها بررسی می‌شود."],
+[101,"Md","مندلیفیم","اکتینید","[258]","—","[Rn] 5f¹³ 7s²","عنصری مصنوعی و پرتوزا."],
+[102,"No","نوبلیم","اکتینید","[259]","—","[Rn] 5f¹⁴ 7s²","عنصری مصنوعی و پرتوزا."],
+[103,"Lr","لارنسیم","اکتینید","[266]","—","[Rn] 5f¹⁴ 7s² 7p¹","عنصری مصنوعی و پرتوزا."],
+[104,"Rf","رادرفوردیم","فلز واسطه","[267]","4","[Rn] 5f¹⁴ 6d² 7s²","عنصری مصنوعی و بسیار ناپایدار."],
+[105,"Db","دوبنیم","فلز واسطه","[268]","5","[Rn] 5f¹⁴ 6d³ 7s²","عنصری مصنوعی و بسیار ناپایدار."],
+[106,"Sg","سیبورگیم","فلز واسطه","[269]","6","[Rn] 5f¹⁴ 6d⁴ 7s²","عنصری مصنوعی و بسیار ناپایدار."],
+[107,"Bh","بوریم","فلز واسطه","[270]","7","[Rn] 5f¹⁴ 6d⁵ 7s²","عنصری مصنوعی و بسیار ناپایدار."],
+[108,"Hs","هاسیم","فلز واسطه","[277]","8","[Rn] 5f¹⁴ 6d⁶ 7s²","عنصری مصنوعی و بسیار ناپایدار."],
+[109,"Mt","مایتنریم","فلز واسطه","[278]","9","نامشخص","عنصری مصنوعی؛ اطلاعات شیمیایی آن محدود است."],
+[110,"Ds","دارمشتاتیم","فلز واسطه","[281]","10","نامشخص","عنصری مصنوعی و بسیار ناپایدار."],
+[111,"Rg","رونتگنیم","فلز واسطه","[282]","11","نامشخص","عنصری مصنوعی و بسیار ناپایدار."],
+[112,"Cn","کوپرنیسیم","فلز واسطه","[285]","12","نامشخص","عنصری مصنوعی و بسیار ناپایدار."],
+[113,"Nh","نیهونیم","فلز پس‌واسطه","[286]","13","نامشخص","عنصری مصنوعی؛ داده‌های شیمیایی آن محدود است."],
+[114,"Fl","فلروویم","فلز پس‌واسطه","[289]","14","نامشخص","عنصری مصنوعی و بسیار ناپایدار."],
+[115,"Mc","موسکوویم","فلز پس‌واسطه","[290]","15","نامشخص","عنصری مصنوعی و بسیار ناپایدار."],
+[116,"Lv","لیورموریم","فلز پس‌واسطه","[293]","16","نامشخص","عنصری مصنوعی و بسیار ناپایدار."],
+[117,"Ts","تنسین","هالوژن","[294]","17","نامشخص","عنصری مصنوعی؛ اطلاعات آن بسیار محدود است."],
+[118,"Og","اوگانسون","گاز نجیب","[294]","18","نامشخص","عنصری مصنوعی و بسیار ناپایدار؛ خواص آن هنوز به‌طور کامل شناخته نشده است."]
+];
+const classMap={"فلز قلیایی":"alkali","قلیایی خاکی":"alkaline","فلز واسطه":"transition","فلز پس‌واسطه":"post","شبه‌فلز":"metalloid","نافلز":"nonmetal","هالوژن":"halogen","گاز نجیب":"noble","لانتانید":"lanth","اکتینید":"act"};
+const elements=raw.map(x=>({n:x[0],s:x[1],name:x[2],cat:x[3],mass:x[4],group:x[5],config:x[6],about:x[7]}));
+const bySymbol=Object.fromEntries(elements.map(e=>[e.s,e]));
+function pos(e){
+ const n=e.n;
+ if(n===1)return [1,1]; if(n===2)return [1,18];
+ if(n>=3&&n<=4)return [2,n-2]; if(n>=5&&n<=10)return [2,n+8];
+ if(n>=11&&n<=12)return [3,n-10]; if(n>=13&&n<=18)return [3,n];
+ if(n>=19&&n<=36)return [4,n-18]; if(n>=37&&n<=54)return [5,n-36];
+ if(n===55)return [6,1]; if(n===56)return [6,2]; if(n===57)return [6,3];
+ if(n>=58&&n<=71)return [8,n-54];
+ if(n>=72&&n<=86)return [6,n-68];
+ if(n===87)return [7,1]; if(n===88)return [7,2]; if(n===89)return [7,3];
+ if(n>=90&&n<=103)return [9,n-86];
+ if(n>=104&&n<=118)return [7,n-100];
+ return [1,1];
+}
+function addRowLabel(text,row){const label=document.createElement("div");label.className="row-label";label.textContent=text;label.style.gridRow=row;label.style.gridColumn="1 / span 3";periodic.appendChild(label);}
+addRowLabel("لانتانیدها",8); addRowLabel("اکتینیدها",9);
+elements.forEach(e=>{
+ const [r,c]=pos(e),d=document.createElement("div");
+ d.className="element "+(classMap[e.cat]||"unknown");d.style.gridRow=r;d.style.gridColumn=c;
+ d.innerHTML=`<em>${e.n}</em><b>${e.s}</b><small>${e.name}</small><span class="mass-mini">${e.mass}</span>`;
+ d.title=e.name+" ("+e.s+")";d.setAttribute("aria-label",e.name+"، عدد اتمی "+e.n);d.addEventListener("click",()=>showElement(e));periodic.appendChild(d);
+});
+function periodNumber(e){if(e.n<=2)return 1;if(e.n<=10)return 2;if(e.n<=18)return 3;if(e.n<=36)return 4;if(e.n<=54)return 5;if(e.n<=86)return 6;return 7;}
+// توزیع الکترون‌ها در لایه‌ها از آرایش زیرلایه‌ای هر عنصر محاسبه می‌شود.
+const nobleShells={
+ He:[2], Ne:[2,8], Ar:[2,8,8], Kr:[2,8,18,8],
+ Xe:[2,8,18,18,8], Rn:[2,8,18,32,18,8]
+};
+const predictedHeavyConfigs={
+ 109:'[Rn] 5f¹⁴ 6d⁷ 7s²',110:'[Rn] 5f¹⁴ 6d⁸ 7s²',111:'[Rn] 5f¹⁴ 6d⁹ 7s²',
+ 112:'[Rn] 5f¹⁴ 6d¹⁰ 7s²',113:'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹',
+ 114:'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²',115:'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³',
+ 116:'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴',117:'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵',
+ 118:'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶'
+};
+const superscriptDigits={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+function electronShells(e){
+ let config=e.config;
+ const isPredicted=(config==='نامشخص' && predictedHeavyConfigs[e.n]);
+ if(isPredicted)config=predictedHeavyConfigs[e.n];
+ const coreMatch=config.match(/\[(He|Ne|Ar|Kr|Xe|Rn)\]/);
+ const shells=coreMatch?[...nobleShells[coreMatch[1]]]:[];
+ const expanded=config.replace(/\[(He|Ne|Ar|Kr|Xe|Rn)\]/,'');
+ const normalized=[...expanded].map(ch=>superscriptDigits[ch]??ch).join('');
+ const re=/(\d+)([spdf])([0-9]+)/g;let match;
+ while((match=re.exec(normalized))!==null){
+   const level=Number(match[1]),count=Number(match[3]);
+   shells[level-1]=(shells[level-1]||0)+count;
+ }
+ while(shells.length && !shells[shells.length-1])shells.pop();
+ const total=shells.reduce((a,b)=>a+b,0);
+ if(total!==e.n || !shells.length){
+   // fallback آموزشی برای مواردی که آرایش کامل در داده‌های فایل درج نشده است
+   const fallback=[];let remaining=e.n;
+   const capacities=[2,8,18,32,32,18,8];
+   for(const cap of capacities){if(remaining<=0)break;const amount=Math.min(cap,remaining);fallback.push(amount);remaining-=amount;}
+   return {shells:fallback,estimated:true,predicted:!!isPredicted};
+ }
+ return {shells,estimated:!!isPredicted,predicted:!!isPredicted};
+}
+function atomSvg(e,shells){
+ const width=380,center=190,radii=[27,48,69,90,111,132,153];
+ const visible=shells.map((count,i)=>({count,r:radii[i]||153+i*19,level:i+1}));
+ let rings='',dots='';
+ visible.forEach(({count,r,level})=>{
+   rings+=`<circle class="shell-ring" cx="${center}" cy="${center}" r="${r}"/>`;
+   for(let j=0;j<count;j++){
+     const angle=(-Math.PI/2)+(Math.PI*2*j/count)+(level%2)*0.10;
+     const x=center+Math.cos(angle)*r,y=center+Math.sin(angle)*r;
+     dots+=`<circle class="electron-dot" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4.2"><title>الکترون لایه ${level}</title></circle>`;
+   }
+ });
+ const nucleusRadius=e.s.length>1?20:18;
+ const symbolSize=e.s.length>1?14:17;
+ return `<svg class="atom-svg" viewBox="0 0 ${width} ${width}" role="img" aria-label="مدل شماتیک اتم ${e.name} با ${shells.length} لایه و ${e.n} الکترون">
+ <defs><radialGradient id="atomNucleusGradient"><stop stop-color="#8fdcff"/><stop offset="1" stop-color="#2875bb"/></radialGradient></defs>
+ ${rings}${dots}<circle class="nucleus" cx="${center}" cy="${center}" r="${nucleusRadius}" fill="url(#atomNucleusGradient)"/>
+ <text class="nucleus-symbol" x="${center}" y="${center+1}" style="font-size:${symbolSize}px">${e.s}</text>
+ <text class="nucleus-number" x="${center}" y="${center+nucleusRadius+10}"> ${e.n} </text></svg>`;
+}
+function showElement(e){
+ const distribution=electronShells(e),shells=distribution.shells;
+ const massNumber=Math.round(Number(String(e.mass).replace(/[\[\]]/g,'')));
+ const neutronCount=Number.isFinite(massNumber)?Math.max(0,massNumber-e.n):null;
+ const shellText=shells.join(' - ');
+ const chips=shells.map((count,i)=>`<span class="shell-chip">لایه ${['K','L','M','N','O','P','Q'][i]||i+1}<b>${count}</b></span>`).join('');
+ const note=distribution.predicted
+   ?'برای این عنصر فوق‌سنگین، توزیع لایه‌ای بر پایهٔ آرایش نظریِ پیش‌بینی‌شده نمایش داده شده است؛ دادهٔ تجربی کامل در دسترس نیست.'
+   :distribution.estimated
+   ?'توزیع لایه‌ای به‌صورت تقریبی از تعداد الکترون‌ها محاسبه شده است؛ آرایش زیرلایه‌ای کامل در داده‌های فایل ثبت نشده است.'
+   :'نمایش لایه‌ها از آرایش الکترونی ثبت‌شدهٔ عنصر محاسبه شده است.';
+ document.getElementById("elementDetail").innerHTML=`<h2>${e.name} (${e.s})</h2><p class="hint">${e.about}</p>
+ <div class="atom-layout">
+  <div class="atom-visual-card">
+   <div class="atom-shell-summary" dir="ltr">${shellText}</div>
+   ${atomSvg(e,shells)}
+   <div class="shell-chips">${chips}</div>
+   <p class="atom-caption">نقطه‌های آبی: الکترون‌ها | مرکز: هستهٔ اتم</p>
+  </div>
+  <div class="atom-info-card">
+   <h3>مدل اتمی و آرایش لایه‌ای</h3>
+   <p class="hint">تعداد الکترون‌ها در هر لایه از داخل به خارج:</p>
+   <div class="atom-shell-summary" dir="ltr">${shellText}</div>
+   <div class="atom-stats">
+    <div class="fact"><small>عدد اتمی / پروتون</small><strong>${e.n}</strong></div>
+    <div class="fact"><small>تعداد الکترون در اتم خنثی</small><strong>${e.n}</strong></div>
+    <div class="fact"><small>تعداد لایه‌های اشغال‌شده</small><strong>${shells.length}</strong></div>
+    <div class="fact"><small>تعداد تقریبی نوترون‌ها</small><strong>${neutronCount===null?'نامشخص':neutronCount}</strong></div>
+   </div>
+   <h3 style="margin-top:14px">آرایش زیرلایه‌ای</h3>
+   <div class="atom-config">${distribution.predicted?predictedHeavyConfigs[e.n]:e.config}</div>
+   <p class="atom-science-note">${note}<br>تعداد نوترون‌ها تقریبی است و از گرد کردن جرم اتمی به نزدیک‌ترین عدد صحیح به دست آمده؛ ایزوتوپ‌های مختلف می‌توانند نوترون‌های متفاوتی داشته باشند.</p>
+  </div>
+ </div>
+ <div class="detail-grid">
+  <div class="fact"><small>جرم اتمی استاندارد / عدد جرمی ایزوتوپ شناخته‌شده</small><strong>${e.mass} u</strong></div>
+  <div class="fact"><small>دسته‌بندی</small><strong>${e.cat}</strong></div>
+  <div class="fact"><small>شماره گروه</small><strong>${e.group}</strong></div>
+  <div class="fact"><small>دوره</small><strong>${periodNumber(e)}</strong></div>
+  <div class="fact"><small>نماد شیمیایی</small><strong>${e.s}</strong></div>
+ </div>
+ <div class="note">مدل بالا، نمایش آموزشیِ شماتیک به روش بُهر است؛ اندازهٔ هسته، فاصلهٔ حلقه‌ها و مسیرهای دایره‌ای مقیاس واقعی اتم نیستند. الکترون‌ها در واقع در اوربیتال‌ها توصیف می‌شوند.</div>`;
+}
+// نمایش اولیهٔ آلومینیوم برای معرفی مدل اتمی
+showElement(bySymbol.Al);
+
+document.getElementById("elementSearch").addEventListener("input",ev=>{
+ const q=ev.target.value.trim().toLowerCase();
+ document.querySelectorAll(".element").forEach((d,i)=>{
+ const e=elements[i];d.style.opacity=(!q||[e.name.toLowerCase(),e.s.toLowerCase(),String(e.n)].some(v=>v.includes(q)))?"1":".18";
+ });
+});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.target));
+}));
+const compounds={
+ "نمک خوراکی":["NaCl","سدیم کلرید","ترکیب یونی","از یون‌های سدیم و کلرید تشکیل شده است."],
+ "سدیم کلرید":["NaCl","سدیم کلرید","ترکیب یونی","فرمول نمک خوراکی."],
+ "ساکارز":["C12H22O11","ساکارز","ترکیب مولکولی","قند معمولی؛ از کربن، هیدروژن و اکسیژن تشکیل شده است."],
+ "شکر":["C12H22O11","ساکارز","ترکیب مولکولی","شکر معمولی عمدتاً از ساکارز تشکیل شده است."],
+ "متان":["CH4","متان","ترکیب مولکولی","هر مولکول متان یک اتم کربن و چهار اتم هیدروژن دارد."],
+ "اوزون":["O3","اوزون","مولکول عنصری","از سه اتم اکسیژن تشکیل شده است و ترکیب چندعنصری نیست."],
+ "آهک زنده":["CaO","کلسیم اکسید","ترکیب یونی","نام رایج کلسیم اکسید."],
+ "آهک مرده":["Ca(OH)2","کلسیم هیدروکسید","ترکیب یونی","نام رایج کلسیم هیدروکسید."],
+ "اسید سولفوریک":["H2SO4","اسید سولفوریک","ترکیب مولکولی","دارای هیدروژن، گوگرد و اکسیژن."],
+ "اسید کلریدریک":["HCl","هیدروژن کلرید","ترکیب مولکولی","هیدروژن کلرید در محلول آبی، اسید کلریدریک نامیده می‌شود."],
+
+ "آب":["H2O","آب","ترکیب مولکولی","مایعی ضروری برای حیات؛ هر مولکول آن از دو اتم هیدروژن و یک اتم اکسیژن ساخته شده است."],
+ "آب خالص":["H2O","آب","ترکیب مولکولی","هر مولکول آب شامل دو اتم هیدروژن و یک اتم اکسیژن است."],
+ "نمک":["NaCl","سدیم کلرید (نمک خوراکی)","ترکیب یونی","از یون‌های سدیم و کلرید با نسبت یک به یک تشکیل شده است."],
+ "نمک خوراکی":["NaCl","سدیم کلرید","ترکیب یونی","ترکیب یونی رایج که در ساختار بلوری آن یون‌های سدیم و کلرید وجود دارند."],
+ "سدیم کلرید":["NaCl","سدیم کلرید","ترکیب یونی","از سدیم و کلر تشکیل شده است."],
+ "دی اکسید کربن":["CO2","کربن دی‌اکسید","ترکیب مولکولی","گازی که در تنفس و چرخهٔ کربن نقش دارد؛ هر مولکول آن یک کربن و دو اکسیژن دارد."],
+ "دی‌اکسید کربن":["CO2","کربن دی‌اکسید","ترکیب مولکولی","گازی که در تنفس و چرخهٔ کربن نقش دارد؛ هر مولکول آن یک کربن و دو اکسیژن دارد."],
+ "کربن دی اکسید":["CO2","کربن دی‌اکسید","ترکیب مولکولی","هر مولکول آن یک اتم کربن و دو اتم اکسیژن دارد."],
+ "آمونیاک":["NH3","آمونیاک","ترکیب مولکولی","هر مولکول آمونیاک از یک اتم نیتروژن و سه اتم هیدروژن تشکیل شده است."],
+ "گلوکز":["C6H12O6","گلوکز","ترکیب مولکولی","قندی ساده و منبع انرژی سلول‌ها؛ از کربن، هیدروژن و اکسیژن تشکیل شده است."],
+ "شکر":["C12H22O11","ساکارز (قند خوراکی)","ترکیب مولکولی","قند رایج خوراکی که از واحدهای قندی گلوکز و فروکتوز ساخته شده است."],
+ "ساکارز":["C12H22O11","ساکارز","ترکیب مولکولی","فرمول مولکولی آن شامل ۱۲ کربن، ۲۲ هیدروژن و ۱۱ اکسیژن است."],
+ "سرکه":["CH3COOH","اسید استیک (جزء اسیدی اصلی سرکه)","مادهٔ مولکولی","سرکه محلول رقیق اسید استیک در آب است؛ این فرمول مربوط به اسید استیک است، نه کل سرکه."],
+ "اسید استیک":["CH3COOH","اسید استیک","ترکیب مولکولی","ماده‌ای که بوی ویژهٔ سرکه به آن مربوط است."],
+ "اکسیژن":["O2","اکسیژن مولکولی","عنصر مولکولی","گاز اکسیژن معمولاً به‌صورت مولکول‌های دواتمی O₂ در هوا وجود دارد."],
+ "اوزون":["O3","اوزون","شکل مولکولی اکسیژن","گازی با سه اتم اکسیژن در هر مولکول؛ لایهٔ اوزون بخشی از پرتو فرابنفش را جذب می‌کند."],
+ "هیدروژن":["H2","هیدروژن مولکولی","عنصر مولکولی","گاز هیدروژن در شرایط معمول به‌صورت مولکول دواتمی وجود دارد."],
+ "متان":["CH4","متان","ترکیب مولکولی","ساده‌ترین هیدروکربن؛ یک اتم کربن و چهار اتم هیدروژن دارد."],
+ "اسید سولفوریک":["H2SO4","اسید سولفوریک","ترکیب مولکولی","اسیدی مهم در صنایع شیمیایی؛ شامل هیدروژن، گوگرد و اکسیژن است."],
+ "اسید کلریدریک":["HCl","هیدروژن کلرید","ترکیب مولکولی","گاز HCl در آب محلول اسید کلریدریک را تشکیل می‌دهد."],
+ "جوش شیرین":["NaHCO3","سدیم هیدروژن‌کربنات","ترکیب یونی","در پخت‌وپز و برخی کاربردهای خانگی استفاده می‌شود."],
+ "کلسیم کربنات":["CaCO3","کلسیم کربنات","ترکیب یونی","در سنگ آهک، گچ طبیعی و پوستهٔ برخی جانداران یافت می‌شود."],
+ "آهک":["CaO","کلسیم اکسید","ترکیب یونی","آهک زنده از کلسیم و اکسیژن تشکیل شده است."],
+ "سیلیس":["SiO2","سیلیسیم دی‌اکسید","ترکیب شبکه‌ای","در ماسه و کوارتز یافت می‌شود."],
+ "اتانول":["C2H6O","اتانول","ترکیب مولکولی","ترکیبی با کاربردهای صنعتی و آزمایشگاهی؛ فرمول مولکولی آن C₂H₆O است."],
+ "آب اکسیژنه":["H2O2","هیدروژن پراکسید","ترکیب مولکولی","ترکیبی متشکل از هیدروژن و اکسیژن که در محلول‌های رقیق کاربردهای گوناگون دارد."],
+ "پراکسید هیدروژن":["H2O2","هیدروژن پراکسید","ترکیب مولکولی","هر مولکول آن دو اتم هیدروژن و دو اتم اکسیژن دارد."],
+ "کربن مونوکسید":["CO","کربن مونوکسید","ترکیب مولکولی","گازی بی‌رنگ و بسیار سمی که از سوختن ناقص مواد کربن‌دار ایجاد می‌شود."],
+ "مونوکسید کربن":["CO","کربن مونوکسید","ترکیب مولکولی","هر مولکول آن از یک اتم کربن و یک اتم اکسیژن تشکیل شده است."],
+ "دی اکسید گوگرد":["SO2","گوگرد دی‌اکسید","ترکیب مولکولی","گازی محرک که در برخی فرایندهای صنعتی و آلودگی هوا اهمیت دارد."],
+ "دی‌اکسید گوگرد":["SO2","گوگرد دی‌اکسید","ترکیب مولکولی","هر مولکول آن یک گوگرد و دو اکسیژن دارد."],
+ "نیتریک اسید":["HNO3","اسید نیتریک","ترکیب مولکولی","اسیدی معدنی و مهم در صنایع شیمیایی."],
+ "اسید نیتریک":["HNO3","اسید نیتریک","ترکیب مولکولی","از هیدروژن، نیتروژن و اکسیژن تشکیل شده است."],
+ "فسفریک اسید":["H3PO4","اسید فسفریک","ترکیب مولکولی","در صنایع غذایی و شیمیایی با کاربردهای کنترل‌شده استفاده می‌شود."],
+ "اسید فسفریک":["H3PO4","اسید فسفریک","ترکیب مولکولی","دارای سه اتم هیدروژن، یک فسفر و چهار اکسیژن در هر مولکول است."],
+ "سدیم هیدروکسید":["NaOH","سدیم هیدروکسید","ترکیب یونی","باز قوی که در صنایع و تولید صابون کاربرد دارد."],
+ "سود سوزآور":["NaOH","سدیم هیدروکسید","ترکیب یونی","نام رایج سدیم هیدروکسید است."],
+ "پتاسیم هیدروکسید":["KOH","پتاسیم هیدروکسید","ترکیب یونی","باز قوی شامل یون‌های پتاسیم و هیدروکسید."],
+ "کلسیم هیدروکسید":["Ca(OH)2","کلسیم هیدروکسید","ترکیب یونی","به آهک شکفته نیز معروف است و از کلسیم، اکسیژن و هیدروژن تشکیل شده است."],
+ "منیزیم اکسید":["MgO","منیزیم اکسید","ترکیب یونی","ترکیبی با نقطهٔ ذوب بالا که در مواد دیرگداز استفاده می‌شود."],
+ "آهن اکسید":["Fe2O3","آهن(III) اکسید","ترکیب یونی","یکی از ترکیب‌های اصلی زنگ‌آهن و کانی هماتیت."],
+ "زنگ آهن":["Fe2O3","آهن(III) اکسید","ترکیب شیمیایی ساده‌شده","زنگ‌آهن واقعی معمولاً مخلوطی از اکسیدها و اکسیدهای آب‌دار آهن است؛ Fe₂O₃ نمایش ساده‌شده‌ای رایج است."],
+ "مس سولفات":["CuSO4","مس(II) سولفات","ترکیب یونی","نمک مس که شکل آب‌دار آن بلورهای آبی‌رنگ دارد."],
+ "سولفات مس":["CuSO4","مس(II) سولفات","ترکیب یونی","از یون مس و یون سولفات تشکیل شده است."],
+ "پتاسیم نیترات":["KNO3","پتاسیم نیترات","ترکیب یونی","نمکی شامل پتاسیم و یون نیترات."],
+ "کلسیم کلرید":["CaCl2","کلسیم کلرید","ترکیب یونی","نمکی که به‌دلیل جذب رطوبت در کاربردهای مختلف استفاده می‌شود."],
+ "سدیم کربنات":["Na2CO3","سدیم کربنات","ترکیب یونی","معروف به سودا؛ در تولید شیشه و شوینده‌ها کاربرد دارد."],
+ "سودا": ["Na2CO3","سدیم کربنات","ترکیب یونی","نام رایج سدیم کربنات است."],
+ "آلومینیوم اکسید":["Al2O3","آلومینیوم اکسید","ترکیب یونی","ترکیبی سخت که در کوراندوم و مواد سرامیکی وجود دارد."],
+ "هیدروژن سولفید":["H2S","هیدروژن سولفید","ترکیب مولکولی","گازی سمی با بوی مشخص در غلظت‌های کم؛ در غلظت بالا حس بویایی را مختل می‌کند."],
+ "سیلیکون دی اکسید":["SiO2","سیلیسیم دی‌اکسید","ترکیب شبکه‌ای","ترکیب اصلی کوارتز و بخش مهمی از ماسه."],
+ "کلسیم فسفات":["Ca3(PO4)2","کلسیم فسفات","ترکیب یونی","از ترکیب‌های معدنی مهم در استخوان و دندان."],
+ "لاکتوز":["C12H22O11","لاکتوز","ترکیب مولکولی","قند شیر؛ فرمول مولکولی آن با ساکارز یکسان است اما ساختار متفاوتی دارد."],
+ "فروکتوز":["C6H12O6","فروکتوز","ترکیب مولکولی","قندی ساده که در میوه‌ها و عسل یافت می‌شود."],
+ "سیتریک اسید":["C6H8O7","اسید سیتریک","ترکیب مولکولی","اسید آلی موجود در مرکبات و عامل ترشی آن‌ها."],
+ "اسید سیتریک":["C6H8O7","اسید سیتریک","ترکیب مولکولی","از کربن، هیدروژن و اکسیژن تشکیل شده است."],
+ "آسپیرین":["C9H8O4","استیل‌سالیسیلیک اسید","ترکیب مولکولی","نام رایج داروییِ استیل‌سالیسیلیک اسید؛ اطلاعات اینجا فقط دربارهٔ فرمول شیمیایی است."],
+ "کافئین":["C8H10N4O2","کافئین","ترکیب مولکولی","ماده‌ای طبیعی که در قهوه و چای وجود دارد."],
+ "اوره":["CH4N2O","اوره","ترکیب مولکولی","ترکیبی آلی که در دفع نیتروژن از بدن پستانداران نقش دارد."],
+ "آرگون": ["Ar","آرگون","عنصر تک‌اتمی","گاز نجیب؛ در شرایط معمول به‌صورت اتم‌های جداگانه وجود دارد."],
+ "فسژن":["COCl2","فسژن","ترکیب مولکولی","ترکیبی بسیار سمی؛ فقط برای شناسایی علمی نام و فرمول نمایش داده می‌شود."],
+ "سولفوریک اسید":["H2SO4","اسید سولفوریک","ترکیب مولکولی","نام دیگر اسید سولفوریک."],
+ "گچ":["CaSO4","کلسیم سولفات","ترکیب یونی","گچ طبیعی معمولاً به‌صورت کلسیم سولفات آب‌دار یافت می‌شود؛ این فرمول شکل بی‌آب است."],
+ "آب آهک":["Ca(OH)2","کلسیم هیدروکسید","محلول آبی","آب آهک محلول آبی کلسیم هیدروکسید است؛ فرمول نشان‌داده‌شده مادهٔ حل‌شونده است."]
+};
+function normalize(s){return s.toLowerCase().replace(/[ًٌٍَُِّْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim();}
+function parseFormula(f){
+ let s=f.replace(/\s/g,""),i=0,counts={};
+ function parseGroup(){
+  let local={};
+  while(i<s.length && s[i]!==")"){
+   if(s[i]==="("){i++;let inner=parseGroup();if(s[i]!==")")throw Error("پرانتز بسته نشده است");i++;let m=s.slice(i).match(/^\d+/);let mult=m?Number(m[0]):1;if(m)i+=m[0].length;Object.entries(inner).forEach(([k,v])=>local[k]=(local[k]||0)+v*mult);}
+   else{
+    let m=s.slice(i).match(/^([A-Z][a-z]?)(\d*)/);if(!m)throw Error("فرمول قابل تشخیص نیست.");
+    let sym=m[1];if(!bySymbol[sym])throw Error("نماد "+sym+" در جدول تناوبی پیدا نشد.");
+    let n=m[2]?Number(m[2]):1;local[sym]=(local[sym]||0)+n;i+=m[0].length;
+   }
+  }
+  return local;
+ }
+ let result=parseGroup();if(i!==s.length)throw Error("فرمول کامل خوانده نشد.");return result;
+}
+function subscript(f){return f.replace(/\d+/g,n=>[...n].map(x=>"₀₁₂₃₄₅₆₇₈₉"[Number(x)]).join(""));}
+function displayCompound(formula,name,kind,about,sourceLabel="اطلاعات محلی"){
+ let counts=parseFormula(formula),total=Object.values(counts).reduce((a,b)=>a+b,0);
+ document.getElementById("compoundInfo").innerHTML=`<h3>${name}</h3><div class="formula">${subscript(formula)}</div><p>${about}</p><div class="detail-grid"><div class="fact"><small>نوع</small><strong>${kind}</strong></div><div class="fact"><small>تعداد نوع عنصر</small><strong>${Object.keys(counts).length}</strong></div><div class="fact"><small>مجموع اتم‌ها در واحد فرمول</small><strong>${total}</strong></div></div><p class="status">منبع: ${sourceLabel}</p>`;
+ let rows=Object.entries(counts).map(([sym,n])=>{let e=bySymbol[sym];return `<tr><td>${e.name}</td><td dir="ltr">${sym}</td><td>${n}</td><td>${e.cat}</td></tr>`}).join("");
+ document.getElementById("compoundParts").innerHTML=`<h3>اجزای تشکیل‌دهنده</h3><table><thead><tr><th>نام عنصر</th><th>نماد</th><th>تعداد اتم</th><th>دسته</th></tr></thead><tbody>${rows}</tbody></table>`;
+ renderMolecule(formula,counts);
+}
+
+function renderMolecule(formula,counts){
+ const box=document.getElementById("moleculeView");if(!box)return;
+ const colors={H:"#edf2f7",O:"#e64b55",C:"#505965",N:"#477bd5",S:"#e3c342",Na:"#9b9da5",Cl:"#50a85d",Ca:"#56a8b8",P:"#ed9d38",F:"#8cce76",K:"#b58bce"};
+ const ionic=/^(NaCl|NaOH|NaHCO3|CaCl2|CaCO3|CaO|MgO|KOH|KNO3|Na2CO3|CuSO4)$/i.test(formula.replace(/\s/g,""));
+ if(ionic){
+   const symbols=Object.keys(counts);
+   const ions=symbols.slice(0,4);
+   const positions=[[180,105],[360,105],[180,205],[360,205]];
+   const nodes=ions.map((s,i)=>`<g><circle cx="${positions[i][0]}" cy="${positions[i][1]}" r="38" fill="${colors[s]||"#8b9bad"}" stroke="#fff" stroke-width="3"/><text x="${positions[i][0]}" y="${positions[i][1]+1}" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="bold" fill="${s==="H"?"#26354a":"#fff"}">${s}</text></g>`).join("");
+   box.innerHTML=`<svg viewBox="0 0 540 300" role="img" aria-label="نمایش شماتیک اجزای یونی"><text x="270" y="30" text-anchor="middle" fill="var(--text)" font-size="17">نمایش شماتیک اجزای سازنده</text><path d="M218 105H322 M180 145V165 M360 145V165 M218 205H322" stroke="#aebdce" stroke-width="5" stroke-dasharray="7 6"/>${nodes}<text x="270" y="280" text-anchor="middle" fill="var(--muted)" font-size="13">در جامد یونی، یون‌ها در شبکهٔ بلوری قرار می‌گیرند؛ این طرح، شبکهٔ کامل را نشان نمی‌دهد.</text></svg>`;
+   return;
+ }
+ const atoms=[];Object.entries(counts).forEach(([s,n])=>{for(let i=0;i<Math.min(n,14);i++)atoms.push(s)});
+ const cx=300,cy=145,r=Math.min(105,25+atoms.length*6);
+ const pts=atoms.map((s,i)=>({s,x:cx+Math.cos(2*Math.PI*i/atoms.length-Math.PI/2)*r,y:cy+Math.sin(2*Math.PI*i/atoms.length-Math.PI/2)*r}));
+ let bonds="";for(let i=1;i<pts.length;i++)bonds+=`<line x1="${pts[0].x}" y1="${pts[0].y}" x2="${pts[i].x}" y2="${pts[i].y}" stroke="#aebdce" stroke-width="8" stroke-linecap="round"/>`;
+ const nodes=pts.map(p=>`<g><circle cx="${p.x}" cy="${p.y}" r="27" fill="${colors[p.s]||"#8b9bad"}" stroke="#fff" stroke-width="3"/><text x="${p.x}" y="${p.y+1}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="${p.s==="H"?"#26354a":"#fff"}">${p.s}</text></g>`).join("");
+ box.innerHTML=`<svg viewBox="0 0 600 290" role="img" aria-label="مدل شماتیک اتم‌ها">${bonds}${nodes}<text x="300" y="278" text-anchor="middle" fill="var(--muted)" font-size="13">مدل آموزشی ساده‌شده؛ ساختار فضایی دقیق از روی فرمول مولکولی به‌تنهایی مشخص نمی‌شود.</text></svg>`;
+}
+
+function analyze(){
+ let value=document.getElementById("compoundInput").value.trim();
+ let info=document.getElementById("compoundInfo"),parts=document.getElementById("compoundParts"),status=document.getElementById("lookupStatus");
+ if(!value){
+  info.innerHTML="<h3>ورودی خالی است</h3><p>نام ماده یا فرمول شیمیایی را وارد کن.</p>";
+  parts.innerHTML="<p class='hint'>اجزای تشکیل‌دهنده پس از بررسی نمایش داده می‌شوند.</p>";
+  status.textContent="";
+  return;
+ }
+ let key=normalize(value),hit=Object.entries(compounds).find(([k])=>normalize(k)===key);
+ status.textContent="حالت آفلاین فعال است؛ هیچ اتصالی به اینترنت برقرار نمی‌شود.";
+ if(hit){
+  try{displayCompound(...hit[1],"فهرست داخلی برنامه");return;}
+  catch(err){info.innerHTML="<h3>خطا در اطلاعات ثبت‌شده</h3><p>"+err.message+"</p>";return;}
+ }
+ // فرمول‌های معتبر را مستقیماً و بدون اینترنت تجزیه و شمارش می‌کند.
+ if(/^[A-Z(]/.test(value)){
+  try{
+   displayCompound(value,"فرمول واردشده","فرمول شیمیایی","اجزای عنصرها مستقیماً از روی فرمول واردشده شمارش شده‌اند.","محاسبهٔ آفلاین");
+   return;
+  }catch(err){
+   info.innerHTML="<h3>فرمول قابل خواندن نیست</h3><p>"+err.message+"</p>";
+   parts.innerHTML="<p class='hint'>نمادها را با حروف بزرگ و کوچک درست بنویس؛ مانند NaCl یا Ca(OH)2.</p>";
+   return;
+  }
+ }
+ info.innerHTML="<h3>این نام در فهرست آفلاین وجود ندارد</h3><p>برای شناسایی این ماده بدون اینترنت، فرمول شیمیایی دقیق آن را وارد کن؛ مثلاً H2O، NaCl یا C6H12O6.</p><p class='hint'>نام‌های شناخته‌شدهٔ ذخیره‌شده در برنامه و همهٔ فرمول‌های قابل‌تجزیه با نماد عناصر جدول تناوبی، بدون اینترنت بررسی می‌شوند.</p>";
+ parts.innerHTML="<p class='hint'>برای نامی که در فهرست داخلی نیست، باید فرمول شیمیایی آن را داشته باشی.</p>";
+}
+document.getElementById("analyzeBtn").addEventListener("click",analyze);
+document.getElementById("compoundInput").addEventListener("keydown",e=>{if(e.key==="Enter")analyze()});
+document.querySelectorAll(".sample").forEach(b=>b.addEventListener("click",()=>{document.getElementById("compoundInput").value=b.dataset.value;analyze()}));
+
+const minerals=[
+["تالک","Talc",1,"Mg₃Si₄O₁₀(OH)₂","سفید، سبز کم‌رنگ یا خاکستری","مونوکلینیک","رخ بسیار کامل و ورقه‌ای","پودر تالک، سرامیک و کاغذ","نرم‌ترین کانی مرجع در مقیاس موهس","plate"],
+["ژیپس (گچ)","Gypsum",2,"CaSO₄·2H₂O","بی‌رنگ، سفید یا خاکستری","مونوکلینیک","رخ کامل در یک جهت","گچ ساختمانی و قالب‌سازی","با ناخن به‌آسانی خراش برمی‌دارد","blade"],
+["کلسیت","Calcite",3,"CaCO₃","بی‌رنگ یا رنگ‌های گوناگون","تریگونال","رخ کامل در سه جهت رومبوهدری","آهک، سیمان و سنگ‌های کربناته","با اسید رقیق واکنش می‌دهد و حباب ایجاد می‌کند","rhombo"],
+["فلوریت","Fluorite",4,"CaF₂","بنفش، سبز، زرد یا بی‌رنگ","مکعبی","رخ کامل در چهار جهت","صنعت شیمیایی و نمونه‌های زینتی","اغلب بلورهای مکعبی تشکیل می‌دهد","cube"],
+["آپاتیت","Apatite",5,"Ca₅(PO₄)₃(F,Cl,OH)","سبز، آبی، زرد یا قهوه‌ای","هگزاگونال","رخ ضعیف","منبع فسفات برای کودها","کانی مهم فسفاته است","hex"],
+["فلدسپار ارتوکلاز","Orthoclase",6,"KAlSi₃O₈","صورتی، سفید یا کرم","مونوکلینیک","رخ خوب در دو جهت تقریباً عمود","شیشه، سرامیک و سنگ ساختمانی","از کانی‌های فراوان پوستهٔ زمین است","block"],
+["کوارتز","Quartz",7,"SiO₂","بی‌رنگ، سفید و رنگ‌های متنوع","تریگونال","بدون رخ؛ شکست صدفی","شیشه، ساعت کوارتزی و ابزار نوری","یکی از فراوان‌ترین کانی‌های پوستهٔ زمین است","prism"],
+["توپاز","Topaz",8,"Al₂SiO₄(F,OH)₂","بی‌رنگ، آبی، زرد یا صورتی","ارتورومبیک","رخ کامل در یک جهت","گوهرسنگ و جواهرسازی","سخت است اما در جهت رخ می‌تواند بشکند","prism"],
+["کوراندوم","Corundum",9,"Al₂O₃","متنوع؛ سرخ آن یاقوت و آبی آن سفایر است","تریگونال","بدون رخ؛ شکست ناهموار","ساینده‌های صنعتی و جواهرات","پس از الماس در مقیاس موهس قرار دارد","barrel"],
+["الماس","Diamond",10,"C","معمولاً بی‌رنگ؛ گاهی رنگی","مکعبی","رخ کامل در چهار جهت","ابزارهای برش و حفاری و جواهرسازی","سخت‌ترین کانی طبیعی در مقیاس موهس","diamond"]
+];
+function crystalSVG(kind){
+ const paths={
+ plate:"M65 40 L125 18 L180 43 L120 67 Z M65 40 L65 135 L120 160 L120 67 M120 67 L180 43 L180 135 L120 160",
+ blade:"M110 160 L83 45 L105 18 L132 135 Z M132 135 L164 45 L183 58 L151 153 Z",
+ rhombo:"M55 70 L110 25 L185 58 L130 105 Z M55 70 L55 135 L130 175 L130 105 M130 105 L185 58 L185 125 L130 175",
+ cube:"M65 55 L125 20 L185 55 L125 90 Z M65 55 L65 130 L125 165 L125 90 M125 90 L185 55 L185 130 L125 165",
+ hex:"M90 25 L155 25 L190 75 L155 145 L90 145 L55 75 Z M90 25 L90 115 L155 145 M155 25 L155 115 L190 75",
+ block:"M65 55 L145 25 L190 60 L110 90 Z M65 55 L65 130 L110 165 L110 90 M110 90 L190 60 L190 135 L110 165",
+ prism:"M105 18 L145 18 L175 78 L125 165 L75 78 Z M105 18 L105 80 L125 165 M145 18 L145 80 L125 165 M75 78 L125 95 L175 78",
+ barrel:"M85 35 L155 35 L185 75 L155 145 L85 145 L55 75 Z M85 35 L85 105 L155 145 M155 35 L155 105 L185 75",
+ diamond:"M45 65 L85 25 L165 25 L205 65 L125 165 Z M45 65 L125 85 L205 65 M85 25 L125 85 L165 25 M125 85 L125 165"
+ };
+ return `<svg viewBox="0 0 250 190" role="img" aria-label="شکل بلوری شماتیک"><defs><linearGradient id="crystalGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#9cc9e8"/><stop offset="1" stop-color="#40566f"/></linearGradient></defs><path d="${paths[kind]}" fill="url(#crystalGradient)" stroke="#eaf5ff" stroke-width="3" stroke-linejoin="round"/></svg>`;
+}
+function showMineral(i){
+ const m=minerals[i];
+ document.querySelectorAll(".mineral-card").forEach((b,j)=>b.classList.toggle("active",j===i));
+ document.getElementById("mineralDetail").innerHTML=`<h2>${m[0]} <span class="hint">(${m[1]})</span></h2><div class="mineral-detail-grid"><div class="crystal-large"><img id="mohsMineralPhoto" class="mohs-detail-photo" alt="تصویرسازی رنگی آفلاین ${m[0]}" loading="eager"></div><div><div class="hardness-number">سختی موهس: ${m[2]} از ۱۰</div><div class="detail-grid"><div class="fact"><small>فرمول شیمیایی</small><strong dir="ltr">${m[3]}</strong></div><div class="fact"><small>رنگ</small><strong>${m[4]}</strong></div><div class="fact"><small>سیستم بلوری</small><strong>${m[5]}</strong></div><div class="fact"><small>رخ / شکست</small><strong>${m[6]}</strong></div><div class="fact"><small>کاربردها</small><strong>${m[7]}</strong></div></div><p>${m[8]}</p><p class="hint">تصویرسازی رنگیِ آموزشی و آفلاین؛ عکس واقعی نیست.</p></div></div>`;
+}
+const mohsContainer=document.getElementById("mohsScale");
+if(mohsContainer){
+ minerals.forEach((m,i)=>{const b=document.createElement("button");b.type="button";b.className="mineral-card";b.innerHTML=`<img class="mohs-mineral-thumb" alt="تصویرسازی رنگی آفلاین ${m[0]}" loading="eager"><span><b>${m[2]}. ${m[0]}</b><small>سختی موهس: ${m[2]}</small></span>`;b.addEventListener("click",()=>showMineral(i));mohsContainer.appendChild(b);});
+}
+
+
+// فهرست ۲۰۲ کانی با تصویرسازی داخلی و کاملاً آفلاین.
+const mineralCatalog200 = [{"fa":"تالک","en":"Talc","formula":"Mg₃Si₄O₁₀(OH)₂","hard":"1","desc":"سیلیکات ورقه‌ای؛ بسیار نرم و دارای جلای مرواریدی."},{"fa":"ژیپس","en":"Gypsum","formula":"CaSO₄·2H₂O","hard":"2","desc":"کانی سولفاتی؛ در سنگ گچ و رسوبات تبخیری یافت می‌شود."},{"fa":"کلسیت","en":"Calcite","formula":"CaCO₃","hard":"3","desc":"کربنات کلسیم؛ در سنگ آهک و مرمر فراوان است."},{"fa":"فلوریت","en":"Fluorite","formula":"CaF₂","hard":"4","desc":"هالید کلسیم؛ در رنگ‌های بنفش، سبز، زرد و بی‌رنگ دیده می‌شود."},{"fa":"آپاتیت","en":"Apatite","formula":"Ca₅(PO₄)₃(F,Cl,OH)","hard":"5","desc":"گروه کانی‌های فسفاته؛ یکی از منابع مهم فسفر."},{"fa":"ارتوکلاز","en":"Orthoclase","formula":"KAlSi₃O₈","hard":"6","desc":"فلدسپار پتاسیم؛ از کانی‌های رایج سنگ‌های آذرین."},{"fa":"کوارتز","en":"Quartz","formula":"SiO₂","hard":"7","desc":"سیلیکات؛ بلورهای شفاف، دودی، بنفش و رنگ‌های دیگر دارد."},{"fa":"توپاز","en":"Topaz","formula":"Al₂SiO₄(F,OH)₂","hard":"8","desc":"کانی سیلیکاتی؛ معمولاً بلورهای منشوری تشکیل می‌دهد."},{"fa":"کوراندوم","en":"Corundum","formula":"Al₂O₃","hard":"9","desc":"اکسید آلومینیوم؛ گونه‌های جواهری آن یاقوت و سفایر هستند."},{"fa":"الماس","en":"Diamond","formula":"C","hard":"10","desc":"کربن بلوری؛ سختی ۱۰ در مقیاس موهس دارد."},{"fa":"آلبیت","en":"Albite","formula":"NaAlSi₃O₈","hard":"6–6.5","desc":"فلدسپار سدیم؛ معمولاً سفید یا بی‌رنگ است."},{"fa":"آنورتیت","en":"Anorthite","formula":"CaAl₂Si₂O₈","hard":"6–6.5","desc":"فلدسپار کلسیم؛ در سنگ‌های آذرین مافیک دیده می‌شود."},{"fa":"میکروکلین","en":"Microcline","formula":"KAlSi₃O₈","hard":"6–6.5","desc":"فلدسپار پتاسیم؛ گونه سبز آن آمازونیت نام دارد."},{"fa":"لابرادوریت","en":"Labradorite","formula":"(Ca,Na)(Al,Si)₄O₈","hard":"6–6.5","desc":"فلدسپار دارای درخشش رنگین‌کمانی در برخی سطوح."},{"fa":"آمازونیت","en":"Amazonite","formula":"KAlSi₃O₈","hard":"6–6.5","desc":"گونه‌ای سبز تا آبی‌سبز از فلدسپار میکروکلین."},{"fa":"بیوتیت","en":"Biotite","formula":"K(Mg,Fe)₃AlSi₃O₁₀(F,OH)₂","hard":"2.5–3","desc":"میکای تیره‌رنگ با ورقه‌های نازک و انعطاف‌پذیر."},{"fa":"مسکوویت","en":"Muscovite","formula":"KAl₂(AlSi₃O₁₀)(OH)₂","hard":"2–2.5","desc":"میکای روشن که به ورقه‌های نازک جدا می‌شود."},{"fa":"هورنبلند","en":"Hornblende","formula":"(Ca,Na)₂–₃(Mg,Fe,Al)₅(Al,Si)₈O₂₂(OH)₂","hard":"5–6","desc":"آمفیبول تیره‌رنگ در بسیاری از سنگ‌های آذرین و دگرگونی."},{"fa":"اوژیت","en":"Augite","formula":"(Ca,Na)(Mg,Fe,Al)(Si,Al)₂O₆","hard":"5.5–6","desc":"پیروکسن تیره‌رنگ با بلورهای منشوری کوتاه."},{"fa":"الیوین","en":"Olivine","formula":"(Mg,Fe)₂SiO₄","hard":"6.5–7","desc":"سیلیکات سبزرنگ رایج در سنگ‌های گوشته و بازالت."},{"fa":"گارنت","en":"Garnet","formula":"X₃Y₂(SiO₄)₃","hard":"6.5–7.5","desc":"گروهی از سیلیکات‌ها با رنگ‌های گوناگون، به‌ویژه قرمز."},{"fa":"آلماندین","en":"Almandine","formula":"Fe₃Al₂(SiO₄)₃","hard":"7–7.5","desc":"گونه‌ای قرمز تیره از گروه گارنت."},{"fa":"پیروپ","en":"Pyrope","formula":"Mg₃Al₂(SiO₄)₃","hard":"7–7.5","desc":"گارنت منیزیم‌دار با رنگ قرمز تا قرمز تیره."},{"fa":"اسپسارتین","en":"Spessartine","formula":"Mn₃Al₂(SiO₄)₃","hard":"6.5–7.5","desc":"گارنت منگنزدار؛ اغلب نارنجی تا نارنجی‌قرمز."},{"fa":"گروسولار","en":"Grossular","formula":"Ca₃Al₂(SiO₄)₃","hard":"6.5–7.5","desc":"گارنت کلسیم‌دار؛ رنگ‌های سبز، زرد و نارنجی دارد."},{"fa":"زیرکن","en":"Zircon","formula":"ZrSiO₄","hard":"7.5","desc":"سیلیکات زیرکونیوم؛ در زمین‌شناسی برای سن‌سنجی کاربرد دارد."},{"fa":"تورمالین","en":"Tourmaline","formula":"XY₃Z₆(BO₃)₃Si₆O₁₈(OH)₄","hard":"7–7.5","desc":"گروه بوروسیلیکات با تنوع رنگی بسیار زیاد."},{"fa":"بریل","en":"Beryl","formula":"Be₃Al₂Si₆O₁₈","hard":"7.5–8","desc":"سیلیکات بریلیم؛ زمرد و آکوامارین از گونه‌های آن‌اند."},{"fa":"زمرد","en":"Emerald","formula":"Be₃Al₂Si₆O₁₈","hard":"7.5–8","desc":"گونه سبز بریل که رنگ آن معمولاً به کروم یا وانادیم مربوط است."},{"fa":"آکوامارین","en":"Aquamarine","formula":"Be₃Al₂Si₆O₁₈","hard":"7.5–8","desc":"گونه آبی تا آبی‌سبز بریل."},{"fa":"گارنت دمانتوئید","en":"Demantoid","formula":"Ca₃Fe₂(SiO₄)₃","hard":"6.5–7","desc":"گونه سبز درخشان گارنت آندرادیت."},{"fa":"اسپینل","en":"Spinel","formula":"MgAl₂O₄","hard":"8","desc":"اکسید منیزیم و آلومینیوم؛ در رنگ‌های مختلف دیده می‌شود."},{"fa":"کرومیت","en":"Chromite","formula":"FeCr₂O₄","hard":"5.5","desc":"اکسید کروم و آهن؛ سنگ معدن مهم کروم."},{"fa":"مگنتیت","en":"Magnetite","formula":"Fe₃O₄","hard":"5.5–6.5","desc":"اکسید آهن با خاصیت مغناطیسی طبیعی."},{"fa":"هماتیت","en":"Hematite","formula":"Fe₂O₃","hard":"5–6.5","desc":"اکسید آهن؛ رنگ خاکه آن معمولاً قرمز-قهوه‌ای است."},{"fa":"گوتیت","en":"Goethite","formula":"FeO(OH)","hard":"5–5.5","desc":"اکسید-هیدروکسید آهن؛ اغلب قهوه‌ای تا زردقهوه‌ای."},{"fa":"لیمونیت","en":"Limonite","formula":"FeO(OH)·nH₂O","hard":"4–5.5","desc":"نامی عمومی برای مخلوطی از اکسیدها و هیدروکسیدهای آهن."},{"fa":"پیریت","en":"Pyrite","formula":"FeS₂","hard":"6–6.5","desc":"سولفید آهن با جلای فلزی و رنگ زرد برنجی."},{"fa":"مارکاسیت","en":"Marcasite","formula":"FeS₂","hard":"6–6.5","desc":"پلی‌مورف پیریت با ساختار بلوری متفاوت."},{"fa":"سودالیت","en":"Sodalite","formula":"Na₈(Al₆Si₆O₂₄)Cl₂","hard":"5.5–6","desc":"کانی آلومینوسیلیکاتی آبی‌رنگ که در سنگ‌های آذرین کم‌سیلیس دیده می‌شود."},{"fa":"اسفالریت","en":"Sphalerite","formula":"ZnS","hard":"3.5–4","desc":"سولفید روی؛ مهم‌ترین کانی کانسنگ روی."},{"fa":"کالکوپیریت","en":"Chalcopyrite","formula":"CuFeS₂","hard":"3.5–4","desc":"سولفید مس و آهن؛ از کانسنگ‌های مهم مس."},{"fa":"بورنيت","en":"Bornite","formula":"Cu₅FeS₄","hard":"3","desc":"سولفید مس و آهن با لکه‌های رنگین سطحی."},{"fa":"کوولیت","en":"Covellite","formula":"CuS","hard":"1.5–2","desc":"سولفید مس با رنگ آبی نیلی تا بنفش."},{"fa":"بنیتوئیت","en":"Benitoite","formula":"BaTiSi₃O₉","hard":"6–6.5","desc":"کانی سیلیکاتی کمیاب با بلورهای آبی‌رنگ و جلای شیشه‌ای."},{"fa":"دومورتيریت","en":"Dumortierite","formula":"Al₇BO₃(SiO₄)₃O₃","hard":"7–8","desc":"کانی بوروسیلیکاتی آلومینیوم که معمولاً آبی تا بنفش دیده می‌شود."},{"fa":"آکسینیت","en":"Axinite","formula":"Ca₂(Fe,Mn)Al₂BSi₄O₁₅(OH)","hard":"6.5–7","desc":"گروهی از کانی‌های بوروسیلیکاتی با بلورهای گوه‌ای و رنگ‌های قهوه‌ای تا بنفش."},{"fa":"مولیبدنیت","en":"Molybdenite","formula":"MoS₂","hard":"1–1.5","desc":"سولفید مولیبدن؛ نرم و دارای جلای فلزی خاکستری."},{"fa":"گرافیت","en":"Graphite","formula":"C","hard":"1–2","desc":"کربن لایه‌ای؛ نرم و رسانای الکتریکی."},{"fa":"گوگرد","en":"Sulfur","formula":"S","hard":"1.5–2.5","desc":"عنصر طبیعی زردرنگ که در نواحی آتشفشانی یافت می‌شود."},{"fa":"طلا","en":"Gold","formula":"Au","hard":"2.5–3","desc":"عنصر طبیعی فلزی با چگالی زیاد و رنگ زرد مشخص."},{"fa":"نقره","en":"Silver","formula":"Ag","hard":"2.5–3","desc":"عنصر طبیعی فلزی با جلای سفید نقره‌ای."},{"fa":"مس طبیعی","en":"Native Copper","formula":"Cu","hard":"2.5–3","desc":"مس به شکل عنصر طبیعی؛ رنگ سرخ‌فام دارد."},{"fa":"پلاتین","en":"Platinum","formula":"Pt","hard":"4–4.5","desc":"فلز طبیعی کمیاب و بسیار چگال."},{"fa":"کریزوکولا","en":"Chrysocolla","formula":"(Cu,Al)₂H₂Si₂O₅(OH)₄·nH₂O","hard":"2–4","desc":"کانی آبدار مس با رنگ آبی تا سبز که اغلب به صورت توده‌ای دیده می‌شود."},{"fa":"اسکولسیت","en":"Scolecite","formula":"CaAl₂Si₃O₁₀·3H₂O","hard":"5–5.5","desc":"کانی زئولیتی از گروه سیلیکات‌های آبدار کلسیم و آلومینیوم که بلورهای منشوری یا شعاعی می‌سازد."},{"fa":"اسکاپولیت","en":"Scapolite","formula":"(Na,Ca)₄Al₃(Al,Si)₃Si₆O₂₄(Cl,CO₃,SO₄)","hard":"5–6","desc":"گروهی از آلومینوسیلیکات‌ها که در سنگ‌های دگرگونی و آذرین یافت می‌شوند."},{"fa":"مالاکیت","en":"Malachite","formula":"Cu₂CO₃(OH)₂","hard":"3.5–4","desc":"کربنات مس سبزرنگ با نوارهای متحدالمرکز."},{"fa":"آزوریت","en":"Azurite","formula":"Cu₃(CO₃)₂(OH)₂","hard":"3.5–4","desc":"کربنات مس آبی‌رنگ که گاهی همراه مالاکیت است."},{"fa":"رودوکروزیت","en":"Rhodochrosite","formula":"MnCO₃","hard":"3.5–4","desc":"کربنات منگنز با رنگ صورتی تا قرمز."},{"fa":"رودونیت","en":"Rhodonite","formula":"MnSiO₃","hard":"5.5–6.5","desc":"سیلیکات منگنز؛ معمولاً صورتی با رگه‌های تیره."},{"fa":"اسمیتسونیت","en":"Smithsonite","formula":"ZnCO₃","hard":"4–4.5","desc":"کربنات روی با رنگ‌های سبز، آبی، صورتی یا سفید."},{"fa":"سیدریت","en":"Siderite","formula":"FeCO₃","hard":"3.5–4.5","desc":"کربنات آهن با رنگ قهوه‌ای تا خاکستری."},{"fa":"دولومیت","en":"Dolomite","formula":"CaMg(CO₃)₂","hard":"3.5–4","desc":"کربنات کلسیم و منیزیم؛ سازنده سنگ دولومیت."},{"fa":"آراگونیت","en":"Aragonite","formula":"CaCO₃","hard":"3.5–4","desc":"یکی از ساختارهای بلوری کربنات کلسیم."},{"fa":"مالاکونیت","en":"Witherite","formula":"BaCO₃","hard":"3–3.5","desc":"کربنات باریم؛ معمولاً سفید یا بی‌رنگ."},{"fa":"سلستین","en":"Celestine","formula":"SrSO₄","hard":"3–3.5","desc":"سولفات استرانسیم؛ اغلب بلورهای آبی کم‌رنگ دارد."},{"fa":"باریت","en":"Barite","formula":"BaSO₄","hard":"3–3.5","desc":"سولفات باریم با چگالی نسبتاً زیاد."},{"fa":"انیدریت","en":"Anhydrite","formula":"CaSO₄","hard":"3–3.5","desc":"سولفات کلسیم بدون آب؛ با ژیپس ارتباط دارد."},{"fa":"هالیت","en":"Halite","formula":"NaCl","hard":"2–2.5","desc":"نمک سنگی؛ بلورهای مکعبی و مزه شور دارد؛ نچشید."},{"fa":"سیلویت","en":"Sylvite","formula":"KCl","hard":"2","desc":"کلرید پتاسیم؛ از کانی‌های تبخیری."},{"fa":"کریولیت","en":"Cryolite","formula":"Na₃AlF₆","hard":"2.5–3","desc":"فلورید سدیم و آلومینیوم؛ کانی نادر."},{"fa":"آپوفیلیت","en":"Apophyllite","formula":"KCa₄Si₈O₂₀(F,OH)·8H₂O","hard":"4.5–5","desc":"گروهی از فیلوسیلیکات‌ها با بلورهای شفاف."},{"fa":"پرهنیت","en":"Prehnite","formula":"Ca₂Al(AlSi₃O₁₀)(OH)₂","hard":"6–6.5","desc":"سیلیکات سبز کم‌رنگ که به صورت توده‌ای یا کروی دیده می‌شود."},{"fa":"زئولیت","en":"Heulandite","formula":"(Ca,Na)₂–₃Al₃(Al,Si)₂Si₁₃O₃₆·12H₂O","hard":"3.5–4","desc":"از گروه زئولیت‌ها؛ ساختار متخلخل دارد."},{"fa":"استیلبیت","en":"Stilbite","formula":"NaCa₄(Si₂₇Al₉)O₇₂·28H₂O","hard":"3.5–4","desc":"زئولیت با بلورهای تیغه‌ای و خوشه‌ای."},{"fa":"کائولینیت","en":"Kaolinite","formula":"Al₂Si₂O₅(OH)₄","hard":"2–2.5","desc":"کانی رسی مهم در خاک رس سفید و کائولن."},{"fa":"مونتموریلونیت","en":"Montmorillonite","formula":"(Na,Ca)₀.₃₃(Al,Mg)₂Si₄O₁₀(OH)₂·nH₂O","hard":"1–2","desc":"کانی رسی با توانایی جذب آب و تورم."},{"fa":"سرپانتین","en":"Serpentine","formula":"(Mg,Fe)₃Si₂O₅(OH)₄","hard":"2.5–5.5","desc":"گروه سیلیکات‌های منیزیم‌دار؛ معمولاً سبزرنگ."},{"fa":"کلریت","en":"Chlorite","formula":"(Mg,Fe,Al)₆(Si,Al)₄O₁₀(OH)₈","hard":"2–2.5","desc":"گروه کانی‌های ورقه‌ای سبزرنگ."},{"fa":"اسپودومن","en":"Spodumene","formula":"LiAlSi₂O₆","hard":"6.5–7","desc":"کانی سیلیکاتی لیتیم و آلومینیوم؛ یکی از کانی‌های مهم سنگ‌های پگماتیتی."},{"fa":"کیانیت","en":"Kyanite","formula":"Al₂SiO₅","hard":"4.5–7","desc":"سیلیکات آلومینیوم با سختی وابسته به جهت بلور."},{"fa":"سیلیمانیت","en":"Sillimanite","formula":"Al₂SiO₅","hard":"6.5–7.5","desc":"یکی از چندریخت‌های سیلیکات آلومینیوم."},{"fa":"آندالوزیت","en":"Andalusite","formula":"Al₂SiO₅","hard":"6.5–7.5","desc":"سیلیکات آلومینیوم؛ گاهی نقش صلیبی درون بلور دارد."},{"fa":"استاورولیت","en":"Staurolite","formula":"(Fe,Mg)₂Al₉Si₄O₂₃(OH)","hard":"7–7.5","desc":"سیلیکات دگرگونی؛ گاهی بلورهای دوقلویی صلیبی می‌سازد."},{"fa":"اپیدوت","en":"Epidote","formula":"Ca₂(Al,Fe)₃(SiO₄)₃(OH)","hard":"6–7","desc":"سیلیکات سبز که در سنگ‌های دگرگونی و دگرسانی یافت می‌شود."},{"fa":"ولاستونیت","en":"Wollastonite","formula":"CaSiO₃","hard":"4.5–5","desc":"سیلیکات کلسیم در سنگ‌های دگرگونی مجاورتی."},{"fa":"دیوپسید","en":"Diopside","formula":"CaMgSi₂O₆","hard":"5.5–6.5","desc":"پیروکسن کلسیم و منیزیم؛ معمولاً سبز تا بی‌رنگ."},{"fa":"ترمولیت","en":"Tremolite","formula":"Ca₂Mg₅Si₈O₂₂(OH)₂","hard":"5–6","desc":"آمفیبول کلسیم و منیزیم؛ برخی شکل‌های الیافی خطرناک‌اند."},{"fa":"اکتینولیت","en":"Actinolite","formula":"Ca₂(Mg,Fe)₅Si₈O₂₂(OH)₂","hard":"5–6","desc":"آمفیبول سبز؛ برخی نمونه‌های الیافی خطرناک‌اند."},{"fa":"تیتانیت","en":"Titanite","formula":"CaTiSiO₅","hard":"5–5.5","desc":"سیلیکات کلسیم و تیتانیوم با جلای زیاد."},{"fa":"آزبست (ازبست؛ گروه الیافی)","en":"Asbestos (asbestiform minerals)","formula":"گروهی از سیلیکات‌ها؛ نمونهٔ کریزوتیل: Mg₃Si₂O₅(OH)₄","hard":"متغیر؛ حدود ۲٫۵ تا ۶","desc":"آزبست نام گروهی از شکل‌های الیافی برخی کانی‌های سرپانتین و آمفیبول است. شش نوع شناخته‌شده شامل کریزوتیل، آموزیت، کروسیدولیت، آنتوفیلیت، ترمولیت و اکتینولیت هستند. الیاف آزبست در صورت تنفس بسیار خطرناک و سرطان‌زا هستند؛ این مدخل فقط برای مطالعهٔ علمی است و نباید نمونهٔ واقعی آن لمس، خرد یا دستکاری شود.","aliases":["آزبست","ازبست","آسبست","Asbestos","asbestiform"]},{"fa":"مونازیت","en":"Monazite","formula":"(Ce,La,Nd,Th)PO₄","hard":"5–5.5","desc":"فسفات عناصر نادر خاکی؛ برخی نمونه‌ها توریم دارند."},{"fa":"زنوتیم","en":"Xenotime","formula":"YPO₄","hard":"4–5","desc":"فسفات ایتریم؛ منبع عناصر نادر خاکی."},{"fa":"واولیت","en":"Wavellite","formula":"Al₃(PO₄)₂(OH)₃·5H₂O","hard":"3.5–4","desc":"فسفات آلومینیوم که اغلب به صورت خوشه‌های شعاعی دیده می‌شود."},{"fa":"لازوریت","en":"Lazurite","formula":"(Na,Ca)₈(AlSiO₄)₆(S,SO₄,Cl)₂","hard":"5–5.5","desc":"کانی آبی‌رنگ اصلی در سنگ لاجورد."},{"fa":"هیمیمورفیت","en":"Hemimorphite","formula":"Zn₄Si₂O₇(OH)₂·H₂O","hard":"4.5–5","desc":"کانی سیلیکاتِ روی که معمولاً به رنگ آبی کم‌رنگ، سفید یا بی‌رنگ دیده می‌شود."},{"fa":"فلدسپاتوئید نفلین","en":"Nepheline","formula":"(Na,K)AlSiO₄","hard":"5.5–6","desc":"سیلیکات آلومینیوم و سدیم/پتاسیم در سنگ‌های کم‌سیلیس."},{"fa":"لوسیت","en":"Leucite","formula":"KAlSi₂O₆","hard":"5.5–6","desc":"سیلیکات پتاسیم و آلومینیوم در سنگ‌های آتشفشانی."},{"fa":"آنالسیم","en":"Analcime","formula":"NaAlSi₂O₆·H₂O","hard":"5–5.5","desc":"زئولیت با بلورهای معمولاً شبه‌مکعبی."},{"fa":"انستاتیت","en":"Enstatite","formula":"MgSiO₃","hard":"5–6","desc":"کانی پیروکسن منیزیم‌دار؛ در سنگ‌های آذرین و شهاب‌سنگ‌ها یافت می‌شود."},{"fa":"هایپرستن","en":"Hypersthene","formula":"(Mg,Fe)SiO₃","hard":"5–6","desc":"پیروکسن آهن‌دار و منیزیم‌دار با جلای شیشه‌ای تا مرواریدی."},{"fa":"پیژونیت","en":"Pigeonite","formula":"(Mg,Fe,Ca)(Mg,Fe)Si₂O₆","hard":"5–6","desc":"کانی پیروکسن که در برخی سنگ‌های آتشفشانی دیده می‌شود."},{"fa":"برنزیت","en":"Bronzite","formula":"(Mg,Fe)₂Si₂O₆","hard":"5–6","desc":"گونه‌ای آهن‌دار از انستاتیت با جلای برنزی."},{"fa":"ژادئیت","en":"Jadeite","formula":"NaAlSi₂O₆","hard":"6.5–7","desc":"پیروکسن سدیم‌دار؛ یکی از دو کانی اصلی گوهر یشم."},{"fa":"وسوویانیت","en":"Vesuvianite","formula":"Ca₁₀Mg₂Al₄(SiO₄)₅(Si₂O₇)₂(OH)₄","hard":"6–7","desc":"سیلیکات کلسیم و آلومینیوم در سنگ‌های دگرگونی مجاورتی."},{"fa":"آندرادیت","en":"Andradite","formula":"Ca₃Fe₂(SiO₄)₃","hard":"6.5–7","desc":"گونه‌ای آهن‌دار از گروه گارنت؛ رنگ‌های سبز، زرد و قهوه‌ای دارد."},{"fa":"اوواروویت","en":"Uvarovite","formula":"Ca₃Cr₂(SiO₄)₃","hard":"6.5–7","desc":"گارنت سبزرنگِ دارای کروم؛ معمولاً بلورهای کوچک تشکیل می‌دهد."},{"fa":"آرفودسونیت","en":"Arfvedsonite","formula":"Na₃(Fe,Mg)₄FeSi₈O₂₂(OH)₂","hard":"5–6","desc":"آمفیبول تیره‌رنگ و سدیم‌دار در سنگ‌های آذرین قلیایی."},{"fa":"آیژیرین","en":"Aegirine","formula":"NaFeSi₂O₆","hard":"6–6.5","desc":"پیروکسن سدیم و آهن؛ معمولاً بلورهای سبز تیره تا سیاه دارد."},{"fa":"پتالیت","en":"Petalite","formula":"LiAlSi₄O₁₀","hard":"6–6.5","desc":"سیلیکات لیتیم و آلومینیوم؛ در پگماتیت‌ها یافت می‌شود."},{"fa":"یوکریپتیت","en":"Eucryptite","formula":"LiAlSiO₄","hard":"6.5–7","desc":"کانی کمیابِ لیتیم‌دار از گروه فلدسپاتوئیدها."},{"fa":"لپیدولیت","en":"Lepidolite","formula":"K(Li,Al)₃(Si,Al)₄O₁₀(F,OH)₂","hard":"2.5–4","desc":"میکای لیتیم‌دار با رنگ‌های صورتی، بنفش یا یاسی."},{"fa":"فلوگوپیت","en":"Phlogopite","formula":"KMg₃AlSi₃O₁₀(OH)₂","hard":"2.5–3","desc":"میکای منیزیم‌دار با رنگ قهوه‌ای، برنزی یا زرد."},{"fa":"زینوالدیت","en":"Zinnwaldite","formula":"KLiFeAl(AlSi₃O₁₀)(F,OH)₂","hard":"2.5–4","desc":"میکای لیتیم و آهن‌دار که در برخی پگماتیت‌ها وجود دارد."},{"fa":"مارگاریت","en":"Margarite","formula":"CaAl₂(Al₂Si₂O₁₀)(OH)₂","hard":"3.5–4.5","desc":"میکای کلسیم‌دار از گروه میکاهای شکننده."},{"fa":"کلینوکِلور","en":"Clinochlore","formula":"(Mg,Fe)₅Al(Si₃Al)O₁₀(OH)₈","hard":"2–2.5","desc":"کانی گروه کلریت؛ معمولاً سبز و ورقه‌ای است."},{"fa":"آنتیگوریت","en":"Antigorite","formula":"Mg₃Si₂O₅(OH)₄","hard":"2.5–4","desc":"یکی از کانی‌های گروه سرپانتین با بافت غالباً ورقه‌ای یا موج‌دار."},{"fa":"لیزاردیت","en":"Lizardite","formula":"Mg₃Si₂O₅(OH)₄","hard":"2.5–3.5","desc":"کانی گروه سرپانتین که معمولاً به شکل توده‌ای یا ورقه‌ای دیده می‌شود."},{"fa":"ورمیکولیت","en":"Vermiculite","formula":"(Mg,Fe,Al)₃(Al,Si)₄O₁₀(OH)₂·4H₂O","hard":"1.5–2","desc":"کانی ورقه‌ای که با گرم‌شدن منبسط می‌شود."},{"fa":"هالویزیت","en":"Halloysite","formula":"Al₂Si₂O₅(OH)₄·2H₂O","hard":"1–2","desc":"کانی رسی آبدار که ممکن است ذرات لوله‌ای بسیار ریز داشته باشد."},{"fa":"دیکیت","en":"Dickite","formula":"Al₂Si₂O₅(OH)₄","hard":"2–2.5","desc":"کانی رسی از گروه کائولینیت با ساختار بلوری مشخص."},{"fa":"پیروفیلیت","en":"Pyrophyllite","formula":"Al₂Si₄O₁₀(OH)₂","hard":"1–2","desc":"سیلیکات ورقه‌ای نرم که در سنگ‌های دگرگونی یافت می‌شود."},{"fa":"ایلیت","en":"Illite","formula":"K₀.₆₅Al₂(Al₀.₆₅Si₃.₃₅O₁₀)(OH)₂","hard":"1–2","desc":"گروهی از کانی‌های رسی رایج در رسوبات و خاک‌ها."},{"fa":"سپیولیت","en":"Sepiolite","formula":"Mg₄Si₆O₁₅(OH)₂·6H₂O","hard":"2–2.5","desc":"سیلیکات منیزیم آبدار و سبک با ساختار متخلخل."},{"fa":"پالیگورسکیت","en":"Palygorskite","formula":"(Mg,Al)₂Si₄O₁₀(OH)·4H₂O","hard":"2–2.5","desc":"کانی رسی رشته‌ای با توان جذب آب و مواد دیگر."},{"fa":"گیبسیت","en":"Gibbsite","formula":"Al(OH)₃","hard":"2.5–3.5","desc":"هیدروکسید آلومینیوم و یکی از کانی‌های مهم بوکسیت."},{"fa":"بوهمیت","en":"Boehmite","formula":"γ-AlO(OH)","hard":"3–3.5","desc":"اکسی‌هیدروکسید آلومینیوم در کانسارهای بوکسیتی."},{"fa":"دیاسپور","en":"Diaspore","formula":"α-AlO(OH)","hard":"6.5–7","desc":"اکسی‌هیدروکسید آلومینیوم؛ گاهی به‌صورت گوهرسنگ دیده می‌شود."},{"fa":"بروسیت","en":"Brucite","formula":"Mg(OH)₂","hard":"2.5","desc":"هیدروکسید منیزیم با جلای مرواریدی و رنگ‌های روشن."},{"fa":"پریکلاز","en":"Periclase","formula":"MgO","hard":"5.5–6","desc":"اکسید منیزیم؛ در سنگ‌های دگرگونی مجاورتی یافت می‌شود."},{"fa":"فرانکلینیت","en":"Franklinite","formula":"ZnFe₂O₄","hard":"5.5–6.5","desc":"اکسید روی و آهن؛ از کانی‌های کانسارهای منگنز و روی."},{"fa":"هاوسمانیت","en":"Hausmannite","formula":"Mn₃O₄","hard":"5–5.5","desc":"اکسید منگنز با رنگ قهوه‌ای تا سیاه."},{"fa":"پیرولوزیت","en":"Pyrolusite","formula":"MnO₂","hard":"6–6.5","desc":"اکسید منگنز؛ یکی از کانی‌های مهم کانسنگ منگنز."},{"fa":"روتیل","en":"Rutile","formula":"TiO₂","hard":"6–6.5","desc":"اکسید تیتانیم که بلورهای سوزنی آن گاهی در کوارتز دیده می‌شود."},{"fa":"آناتاز","en":"Anatase","formula":"TiO₂","hard":"5.5–6","desc":"یکی از چندریخت‌های دی‌اکسید تیتانیم با بلورهای معمولاً دوهرمی."},{"fa":"بروکیت","en":"Brookite","formula":"TiO₂","hard":"5.5–6","desc":"چندریخت دیگر دی‌اکسید تیتانیم؛ معمولاً قهوه‌ای تا سیاه."},{"fa":"کاسیتریت","en":"Cassiterite","formula":"SnO₂","hard":"6–7","desc":"اکسید قلع و مهم‌ترین کانی کانسنگ قلع."},{"fa":"ایلمنیت","en":"Ilmenite","formula":"FeTiO₃","hard":"5–6","desc":"اکسید آهن و تیتانیم با رنگ سیاه تا خاکستری فولادی."},{"fa":"بادلییت","en":"Baddeleyite","formula":"ZrO₂","hard":"6.5","desc":"اکسید زیرکونیم؛ در برخی سنگ‌های آذرین یافت می‌شود."},{"fa":"پرووسکیت","en":"Perovskite","formula":"CaTiO₃","hard":"5.5","desc":"اکسید کلسیم و تیتانیم؛ نام یک ساختار بلوری مهم نیز هست."},{"fa":"شِیلیت","en":"Scheelite","formula":"CaWO₄","hard":"4.5–5","desc":"تنگستات کلسیم؛ گاهی زیر نور فرابنفش فلورسانس نشان می‌دهد."},{"fa":"ولفرامیت","en":"Wolframite","formula":"(Fe,Mn)WO₄","hard":"4–4.5","desc":"تنگستات آهن و منگنز؛ از کانی‌های مهم تنگستن."},{"fa":"منیزیت","en":"Magnesite","formula":"MgCO₃","hard":"3.5–4.5","desc":"کربنات منیزیم با رنگ سفید، خاکستری یا قهوه‌ای."},{"fa":"باستناسیت","en":"Bastnäsite","formula":"(Ce,La)CO₃F","hard":"4–4.5","desc":"فلوروکربنات عناصر خاکی کمیاب؛ منبع مهم سریم و لانتان."},{"fa":"پاریسیت","en":"Parisite","formula":"Ca(Ce,La)₂(CO₃)₃F₂","hard":"4.5","desc":"کربنات فلورید کلسیم و عناصر خاکی کمیاب."},{"fa":"سین‌کِسیت","en":"Synchysite","formula":"Ca(Ce,La)(CO₃)₂F","hard":"4–4.5","desc":"کانی کربناتی فلوریددار از عناصر خاکی کمیاب."},{"fa":"ائودیالیت","en":"Eudialyte","formula":"Na₁₅Ca₆(Fe,Mn)₃Zr₃Si(Si₂₅O₇₃)(O,OH,H₂O)₃(Cl,OH)₂","hard":"5–6","desc":"سیلیکات پیچیده زیرکونیوم‌دار با رنگ صورتی تا قرمز."},{"fa":"آلانیت","en":"Allanite","formula":"Ca(Ce,La,Y)₂(Al,Fe)₃(SiO₄)₃(OH)","hard":"5.5–6.5","desc":"گروه کانی‌های اپیدوت‌مانند که عناصر خاکی کمیاب دارند."},{"fa":"دانبوریت","en":"Danburite","formula":"CaB₂Si₂O₈","hard":"7–7.5","desc":"بوروسیلیکات کلسیم؛ بلورهای بی‌رنگ یا زرد کم‌رنگ دارد."},{"fa":"داتولیت","en":"Datolite","formula":"CaBSiO₄(OH)","hard":"5–5.5","desc":"بوروسیلیکات کلسیم که در حفره‌های سنگ‌های آذرین یافت می‌شود."},{"fa":"هاولیت","en":"Howlite","formula":"Ca₂B₅SiO₉(OH)₅","hard":"3.5","desc":"بوروسیلیکات کلسیم سفید با رگه‌های خاکستری."},{"fa":"اولکسیت","en":"Ulexite","formula":"NaCaB₅O₆(OH)₆·5H₂O","hard":"2.5","desc":"بوراتی آبدار که گاهی به‌صورت رشته‌ای و الیافی دیده می‌شود."},{"fa":"بوراکس","en":"Borax","formula":"Na₂B₄O₇·10H₂O","hard":"2–2.5","desc":"کانی بورات سدیم آبدار در رسوبات تبخیری."},{"fa":"کولمانیت","en":"Colemanite","formula":"Ca₂B₆O₁₁·5H₂O","hard":"4–4.5","desc":"کانی بوراتی کلسیم که در ذخایر تبخیری یافت می‌شود."},{"fa":"کرنیت","en":"Kernite","formula":"Na₂B₄O₆(OH)₂·3H₂O","hard":"2.5–3","desc":"بورات سدیم آبدار؛ در برخی ذخایر بور یافت می‌شود."},{"fa":"پیروتیت","en":"Pyrrhotite","formula":"Fe₁₋ₓS","hard":"3.5–4.5","desc":"سولفید آهن با رنگ برنزی؛ برخی نمونه‌ها خاصیت مغناطیسی دارند."},{"fa":"پنتلاندیت","en":"Pentlandite","formula":"(Fe,Ni)₉S₈","hard":"3.5–4.5","desc":"سولفید آهن و نیکل؛ از کانی‌های مهم کانسنگ نیکل."},{"fa":"میلریت","en":"Millerite","formula":"NiS","hard":"3–3.5","desc":"سولفید نیکل که ممکن است بلورهای سوزنی برنجی‌رنگ بسازد."},{"fa":"کالکوسیت","en":"Chalcocite","formula":"Cu₂S","hard":"2.5–3","desc":"سولفید مس تیره‌رنگ و از کانسنگ‌های مهم مس."},{"fa":"دیژنیت","en":"Digenite","formula":"Cu₉S₅","hard":"2.5–3","desc":"سولفید مس با رنگ خاکستری تیره تا آبی‌سیاه."},{"fa":"استانیت","en":"Stannite","formula":"Cu₂FeSnS₄","hard":"4","desc":"سولفید مس، آهن و قلع؛ کانی کانسنگ قلع."},{"fa":"بیسموتینیت","en":"Bismuthinite","formula":"Bi₂S₃","hard":"2–2.5","desc":"سولفید بیسموت با بلورهای سوزنی و جلای فلزی."},{"fa":"بیسموت طبیعی","en":"Native Bismuth","formula":"Bi","hard":"2–2.5","desc":"عنصر طبیعی فلزی با رنگ سفید نقره‌ای و گاهی سطح رنگین‌کمانی."},{"fa":"مویسانیت","en":"Moissanite","formula":"SiC","hard":"9.25","desc":"کاربید سیلیسیم طبیعی بسیار کمیاب؛ گونهٔ مصنوعی آن نیز ساخته می‌شود."},{"fa":"استیختیت","en":"Stichtite","formula":"Mg₆Cr₂CO₃(OH)₁₆·4H₂O","hard":"1.5–2","desc":"کربنات-هیدروکسید منیزیم و کروم با رنگ بنفش تا صورتی."},{"fa":"سراندیت","en":"Serandite","formula":"NaMn₂Si₃O₈(OH)","hard":"5–5.5","desc":"سیلیکات سدیم و منگنز؛ معمولاً نارنجی تا صورتی است."},{"fa":"آمبلیگونیت","en":"Amblygonite","formula":"LiAlPO₄F","hard":"5.5–6","desc":"فسفات فلوئوردار لیتیم و آلومینیوم در پگماتیت‌ها."},{"fa":"لازولیت","en":"Lazulite","formula":"MgAl₂(PO₄)₂(OH)₂","hard":"5.5–6","desc":"فسفات منیزیم و آلومینیوم با رنگ آبی تیره."},{"fa":"ویویانیت","en":"Vivianite","formula":"Fe₃(PO₄)₂·8H₂O","hard":"1.5–2","desc":"فسفات آهن آبدار که در تماس با هوا ممکن است تیره شود."},{"fa":"کالسلیت","en":"Kalsilite","formula":"KAlSiO₄","hard":"5.5–6","desc":"آلومینوسیلیکات پتاسیم که در برخی سنگ‌های آتشفشانی قلیایی یافت می‌شود."},{"fa":"پولوسیت","en":"Pollucite","formula":"CsAlSi₂O₆·H₂O","hard":"6.5–7","desc":"سیلیکات آبدار سزیم و آلومینیوم؛ از کانی‌های شاخص پگماتیت‌های غنی از سزیم."},{"fa":"ناترولیت","en":"Natrolite","formula":"Na₂Al₂Si₃O₁₀·2H₂O","hard":"5–5.5","desc":"کانی زئولیتی سدیم‌دار با بلورهای سوزنی و دسته‌ای."},{"fa":"مزولیت","en":"Mesolite","formula":"Na₂Ca₂Al₆Si₉O₃₀·8H₂O","hard":"5–5.5","desc":"زئولیت آبدار کلسیم و سدیم که به صورت رشته‌های شعاعی دیده می‌شود."},{"fa":"تومسونیت","en":"Thomsonite","formula":"NaCa₂Al₅Si₅O₂₀·6H₂O","hard":"5–5.5","desc":"کانی زئولیتی که معمولاً به شکل پره‌ای یا کروی رشد می‌کند."},{"fa":"کابازیت","en":"Chabazite","formula":"(Ca,Na₂,K₂)Al₂Si₄O₁₂·6H₂O","hard":"4–5","desc":"زئولیت با بلورهای رومبوهدری و حفره‌های بلوری آتشفشانی."},{"fa":"موردنیت","en":"Mordenite","formula":"(Na₂,Ca,K₂)Al₂Si₁₀O₂₄·7H₂O","hard":"3.5–4.5","desc":"زئولیت متخلخل که در سنگ‌های آتشفشانی دگرسان‌شده یافت می‌شود."},{"fa":"لائومونتیت","en":"Laumontite","formula":"CaAl₂Si₄O₁₂·4H₂O","hard":"3.5–4","desc":"زئولیت کلسیم‌دار با بلورهای منشوری."},{"fa":"کانکرینیت","en":"Cancrinite","formula":"Na₆Ca₂Al₆Si₆O₂₄(CO₃)₂·2H₂O","hard":"5–6","desc":"آلومینوسیلیکات سدیم و کلسیم با کربنات در ساختار خود."},{"fa":"آنورتوکلاز","en":"Anorthoclase","formula":"(Na,K)AlSi₃O₈","hard":"6–6.5","desc":"فلدسپار سدیم-پتاسیم که در برخی سنگ‌های آتشفشانی وجود دارد."},{"fa":"کوردیریت","en":"Cordierite","formula":"Mg₂Al₄Si₅O₁₈","hard":"7–7.5","desc":"سیلیکات منیزیم و آلومینیوم؛ نمونه‌های شفاف آن گاهی گوهرسنگ هستند."},{"fa":"لاوسونیت","en":"Lawsonite","formula":"CaAl₂Si₂O₇(OH)₂·H₂O","hard":"7.5–8","desc":"سیلیکات آبدار کلسیم و آلومینیوم در سنگ‌های دگرگونی فشار بالا."},{"fa":"پامپلییت","en":"Pumpellyite","formula":"Ca₂(Mg,Fe,Al)₃(SiO₄)(Si₂O₇)(OH)₂·H₂O","hard":"5.5–6","desc":"گروهی از سیلیکات‌های دگرگونی که اغلب سبز هستند."},{"fa":"کلریتویید","en":"Chloritoid","formula":"(Fe,Mg,Mn)₂Al₄Si₂O₁₀(OH)₄","hard":"6–6.5","desc":"سیلیکات آهن، منیزیم و آلومینیوم در سنگ‌های دگرگونی."},{"fa":"آلونیت","en":"Alunite","formula":"KAl₃(SO₄)₂(OH)₆","hard":"3.5–4","desc":"سولفات آبدار پتاسیم و آلومینیوم در سنگ‌های دگرسان‌شده."},{"fa":"ژاروسیت","en":"Jarosite","formula":"KFe₃(SO₄)₂(OH)₆","hard":"2.5–3.5","desc":"سولفات پتاسیم و آهن که در محیط‌های اکسیدکننده تشکیل می‌شود."},{"fa":"گلوکونیت","en":"Glauconite","formula":"(K,Na)(Fe,Al,Mg)₂(Si,Al)₄O₁₀(OH)₂","hard":"2","desc":"کانی سبزرنگ گروه میکا که در رسوبات دریایی یافت می‌شود."},{"fa":"سلادونیت","en":"Celadonite","formula":"K(Mg,Fe²⁺)(Fe³⁺,Al)Si₄O₁₀(OH)₂","hard":"2–2.5","desc":"کانی ورقه‌ای سبز که در حفره‌های سنگ‌های آتشفشانی دیده می‌شود."},{"fa":"استیپنوملان","en":"Stilpnomelane","formula":"K₀.₆(Mg,Fe)₆(Si,Al)₈O₂₀(OH)₄·nH₂O","hard":"3–4","desc":"فیلوسیلیکات تیره‌رنگ که در برخی سنگ‌های دگرگونی یافت می‌شود."},{"fa":"کورنوپین","en":"Kornerupine","formula":"Mg₃Al₆(Si,Al,B)₅O₂₁(OH)","hard":"6.5–7","desc":"بوروسیلیکات منیزیم و آلومینیوم؛ نمونه‌های شفاف آن کمیاب‌اند."},{"fa":"سوگیلیت","en":"Sugilite","formula":"KNa₂(Fe,Mn,Al)₂Li₃Si₁₂O₃₀","hard":"5.5–6.5","desc":"سیلیکات حلقوی کمیاب با رنگ بنفش تا ارغوانی."},{"fa":"شارویت","en":"Charoite","formula":"(K,Sr,Ba,Mn)₁₅–₁₆(Ca,Na)₃₂[Si₇₀O₁₇₈](OH,F)₄·nH₂O","hard":"5–6","desc":"کانی سیلیکاتی بنفش‌رنگ که به صورت توده‌های رشته‌ای دیده می‌شود."},{"fa":"هورائولیت","en":"Hureaulite","formula":"Mn₅(PO₄)₂(PO₃OH)₂·4H₂O","hard":"3.5–4","desc":"فسفات آبدار منگنز با بلورهای صورتی تا قهوه‌ای."},{"fa":"واریسیت","en":"Variscite","formula":"AlPO₄·2H₂O","hard":"3.5–4.5","desc":"فسفات آبدار آلومینیوم که اغلب سبز سیبی‌رنگ است."},{"fa":"استرنگیت","en":"Strengite","formula":"FePO₄·2H₂O","hard":"3.5–4","desc":"فسفات آبدار آهن با بلورهای صورتی، بنفش یا قهوه‌ای."},{"fa":"سانیدین","en":"Sanidine","formula":"KAlSi₃O₈","hard":"6","desc":"فلدسپار پتاسیم که در سنگ‌های آتشفشانی با سردشدن سریع تشکیل می‌شود."},{"fa":"الیگوکلاز","en":"Oligoclase","formula":"(Na,Ca)(Al,Si)₄O₈","hard":"6–6.5","desc":"یکی از اعضای سری فلدسپار پلاژیوکلاز با رنگ سفید تا خاکستری."},{"fa":"سافیرین","en":"Sapphirine","formula":"(Mg,Al)₈(Al,Si)₆O₂₀","hard":"7.5–8","desc":"سیلیکات منیزیم و آلومینیوم که در سنگ‌های دگرگونی کمیاب دیده می‌شود."},{"fa":"وایراکیت","en":"Wairakite","formula":"CaAl₂Si₄O₁₂·2H₂O","hard":"4.5–5","desc":"زئولیت کلسیم‌دار با ساختاری نزدیک به آنالسیم."},{"fa":"آلونوجن","en":"Alunogen","formula":"Al₂(SO₄)₃·17H₂O","hard":"1.5–2","desc":"سولفات آبدار آلومینیوم که به صورت بلورهای رشته‌ای یا پوسته‌ای دیده می‌شود."},{"fa":"ایرانیت","en":"Iranite","formula":"CuPb₁₀(CrO₄)₆(SiO₄)₂(OH)₂","hard":"۳ (گزارش‌شده؛ برخی منابع نامشخص)","aliases":["ایرانیت","Iranite"],"desc":"کانی بسیار کمیابِ کرومات سرب و مس با رنگ زرد زعفرانی تا قهوه‌ای-نارنجی، جلای شیشه‌ای تا رزینی و بلورهای بسیار ریز و تخت. از ناحیهٔ انارک در استان اصفهان، ایران گزارش شده است. سختی ۳ در برخی پایگاه‌های کانی‌شناسی آمده، اما «راهنمای کانی‌شناسی» سختی را تعیین‌نشده ثبت کرده است. ترکیب آن دارای سرب و کروم است؛ این مدخل فقط برای مطالعهٔ علمی است و نمونهٔ واقعی را دستکاری نکن."},{"fa":"خادمیت","en":"Khademite","formula":"Al(SO₄)F·5H₂O","hard":"گزارش نشده","aliases":["خادمیت","Khademite"],"desc":"سولفات-فلورید آبدار آلومینیوم؛ معمولاً بی‌رنگ و دارای دستگاه بلوری ارتورومبیک است. محل شاخص معرفی‌شدهٔ آن ساغند در استان یزد، ایران است. نام کانی به افتخار نصرالله خادم، مهندس معدن ایرانی و از پایه‌گذاران سازمان زمین‌شناسی ایران، انتخاب شده است. در مرجع بررسی‌شده مقدار سختی موهس گزارش نشده است."}];;
+// رده‌بندی کانی‌شناسی: هم ردهٔ کلی (سیلیکات/غیرسیلیکات) و هم خانوادهٔ شیمیایی را نشان می‌دهد.
+function mineralClassification(m){
+ const subDigits={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+ const formula=String(m.formula||'').replace(/[₀-₉]/g,ch=>subDigits[ch]||ch);
+ const desc=String(m.desc||'');
+ const name=String(m.fa||'');
+ const tokens=formula.match(/[A-Z][a-z]?/g)||[];
+ const has=(symbol)=>tokens.includes(symbol);
+ let kind='غیرسیلیکات';
+ let family='سایر گروه‌های کانی';
+ // چند کانی چندگروهی‌اند؛ گروه ساختاری شناخته‌شدهٔ آن‌ها بر اساس نام و توضیح داخلی حفظ می‌شود.
+ if(name.includes('اسکاپولیت')){kind='سیلیکات';family='گروه اسکاپولیت؛ دارای کربنات، سولفات و کلرید';}
+ else if(name.includes('کانکرینیت')){kind='سیلیکات';family='تکتوسیلیکات‌های کربنات‌دار (کانکرینیت)';}
+ else if(name.includes('لازوریت')){kind='سیلیکات';family='فلدسپاتوئیدهای گوگرددار (لازوریت)';}
+ else if(name.includes('ایرانیت')){kind='غیرسیلیکات';family='کرومات‌ها؛ دارای گروه سیلیکاتی در فرمول';}
+ else if(name.includes('خادمیت')){kind='غیرسیلیکات';family='سولفات-هالیدها';}
+ else if(desc.includes('کاربید') || (has('Si')&&has('C')&&!has('O'))){kind='غیرسیلیکات';family='کاربیدها';}
+ else if(desc.includes('کربنات') || formula.includes('CO3')){kind='غیرسیلیکات';family=desc.includes('هیدروکسید')?'کربنات‌ها و کربنات-هیدروکسیدها':'کربنات‌ها';}
+ else if(desc.includes('کرومات') || formula.includes('CrO4')){kind='غیرسیلیکات';family='کرومات‌ها';}
+ else if(desc.includes('سولفات') || formula.includes('SO4')){kind='غیرسیلیکات';family=(has('F')||has('Cl'))?'سولفات‌ها و هالیدها':'سولفات‌ها';}
+ else if(desc.includes('فسفات') || formula.includes('PO4') || formula.includes('PO3OH')){kind='غیرسیلیکات';family='فسفات‌ها';}
+ else if(desc.includes('تنگستات') || formula.includes('WO4')){kind='غیرسیلیکات';family='تنگستات‌ها';}
+ else if(desc.includes('مولیبدات') || formula.includes('MoO4')){kind='غیرسیلیکات';family='مولیبدات‌ها';}
+ else if(desc.includes('وانادات') || formula.includes('VO4')){kind='غیرسیلیکات';family='وانادات‌ها';}
+ else if(desc.includes('آرسنات') || formula.includes('AsO4')){kind='غیرسیلیکات';family='آرسنات‌ها';}
+ else if(desc.includes('نیترات') || formula.includes('NO3')){kind='غیرسیلیکات';family='نیترات‌ها';}
+ else if(desc.includes('بوروسیلیکات') || (has('B')&&has('Si'))){kind='سیلیکات';family='بوروسیلیکات‌ها';}
+ else if(desc.includes('بورات') || /B\d*O/.test(formula)){kind='غیرسیلیکات';family='بورات‌ها';}
+ else if(desc.includes('سولفید') || desc.includes('سولفوسالت') || (has('S')&&!has('O')&&tokens.length>1)){kind='غیرسیلیکات';family=desc.includes('سولفوسالت')?'سولفوسالت‌ها':'سولفیدها';}
+ else if((has('Si')&&has('O')) || desc.includes('سیلیکات') || desc.includes('فلدسپار') || desc.includes('زئولیت')){
+  kind='سیلیکات';
+  if(desc.includes('فلدسپار'))family='فلدسپارها';
+  else if(desc.includes('میکا'))family='میکاها (سیلیکات‌های ورقه‌ای)';
+  else if(desc.includes('پیروکسن'))family='پیروکسن‌ها';
+  else if(desc.includes('آمفیبول'))family='آمفیبول‌ها';
+  else if(desc.includes('گارنت'))family='گارنت‌ها';
+  else if(desc.includes('زئولیت'))family='زئولیت‌ها';
+  else if(desc.includes('سرپانتین'))family='گروه سرپانتین';
+  else if(desc.includes('رسی') || desc.includes('کانی رسی'))family='کانی‌های رسی';
+  else if(desc.includes('ورقه‌ای') || desc.includes('فیلوسیلیکات'))family='فیلوسیلیکات‌ها (ورقه‌ای)';
+  else family='سیلیکات‌ها';
+ }
+ else if(['F','Cl','Br','I'].some(has) || desc.includes('هالید') || desc.includes('فلورید') || desc.includes('کلرید')){kind='غیرسیلیکات';family='هالیدها';}
+ else if(desc.includes('اکسید') || desc.includes('هیدروکسید') || (has('O')&&tokens.length>1)){kind='غیرسیلیکات';family='اکسیدها و هیدروکسیدها';}
+ else if(tokens.length===1){kind='غیرسیلیکات';family='عناصر طبیعی';}
+ else if(desc.includes('آلی') || desc.includes('رزین')){kind='غیرسیلیکات';family='کانی‌ها و مواد آلی طبیعی';}
+ return {kind,family};
+}
+// تصاویر تمام مدخل‌ها به‌صورت SVG داخلی ساخته می‌شوند؛ هیچ اینترنت یا حافظهٔ جداگانه‌ای لازم نیست.
+let mineralArtCounter = 0;
+function mineralPalette(m){
+ const n=(m.en+' '+m.fa).toLowerCase();
+ if(/iranite/.test(n)) return ['#a96c35','#f4cf87','#56321d','#c58b4d'];
+ if(/khademite/.test(n)) return ['#d2dfe2','#fffef7','#82979e','#eaf2f3'];
+ if(/asbestos|chrysotile|crocidolite|amosite|anthophyllite/.test(n)) return ['#d6d9d5','#f7f5ed','#7c9299','#a9c0c4'];
+ if(/gold|pyrite|marcasite|sulfur|orpiment|realgar/.test(n)) return ['#d7a92d','#fff0a0','#866018','#b87821'];
+ if(/silver|platinum|galena|graphite|molybdenite|hematite|magnetite|chromite|ilmenite|wolframite|cassiterite/.test(n)) return ['#717c88','#d9e0e7','#353d49','#aab7c3'];
+ if(/copper|cuprite|bornite|chalcopyrite|malachite/.test(n)) return ['#218b70','#9be1a0','#075b4c','#b77b42'];
+ if(/azurite|sodalite|lazurite|lazulite|benitoite|lapis|kyanite|crocidolite/.test(n)) return ['#245bb8','#93c6f6','#132d70','#4a88d2'];
+ if(/emerald|beryl|olivine|epidote|prehnite|amazonite|serpentine|actinolite|jadeite|uvarovite|demantoid|chlorite|glauconite|celadonite|chrysocolla/.test(n)) return ['#278b68','#b2e4a0','#10543e','#50ad8b'];
+ if(/ruby|pyrope|almandine|garnet|spessartine|rhodonite|rhodochrosite|stichtite|sugilite|charoite/.test(n)) return ['#a52f52','#f2a0a7','#54152f','#d35d7d'];
+ if(/amethyst|fluorite/.test(n)) return ['#7950b5','#d3b8f2','#39215f','#9d78ce'];
+ if(/topaz|citrine|barite|celestine|gypsum|danburite|apatite|scapolite/.test(n)) return ['#5c9ab0','#e7f4ef','#32647a','#b5d9d3'];
+ if(/calcite|aragonite|dolomite|magnesite|smithsonite|howlite|kaolinite|alunogen/.test(n)) return ['#c7c4b7','#fff9eb','#79786f','#e0d9c8'];
+ if(/spinel|corundum|sapphire|diamond|moissanite|zircon/.test(n)) return ['#4381bd','#e5f5ff','#18385f','#8dbce8'];
+ if(/sphalerite|stannite|pyrrhotite|pentlandite|chalcocite|digenite|millerite|bismuthinite/.test(n)) return ['#6c5944','#d1b28a','#302a2c','#997b5d'];
+ if(/mica|muscovite|biotite|phlogopite|lepidolite|zinnwaldite|talc|pyrophyllite|vermiculite|illite|montmorillonite/.test(n)) return ['#9b9875','#e5ddad','#514d3c','#c5ba8c'];
+ if(/siderite|goethite|limonite|jarosite|hematite/.test(n)) return ['#9b613b','#e8bd7c','#4d3028','#bd8752'];
+ if(/opal|quartz|chalcedony|agate/.test(n)) return ['#89a6aa','#eff5eb','#4c6678','#c8d3c8'];
+ // Deterministic varied mineral hues for the remaining species.
+ let h=0; for(const c of n) h=(h*31+c.charCodeAt(0))>>>0;
+ const palettes=[['#a77b55','#e4c39a','#58402e','#c59b6b'],['#607e9c','#c4d8e8','#314b67','#8faec8'],['#8b747e','#e1c4ce','#4f3d50','#ba96a8'],['#777e66','#cbd2a9','#424a37','#a8b58b'],['#9b6b55','#e4b8a0','#593c35','#bd8b70'],['#727c83','#d4e0e1','#3e4b50','#a4b5b9']];
+ return palettes[h%palettes.length];
+}
+function mineralShape(m){
+ const n=(m.en+' '+m.fa).toLowerCase();
+ if(/iranite/.test(n)) return 'tabular';
+ if(/khademite/.test(n)) return 'prism';
+ if(/asbestos|chrysotile|crocidolite|amosite|anthophyllite|tremolite|actinolite|natrolite|mesolite|scolecite|millerite|ulexite/.test(n)) return 'fibrous';
+ if(/muscovite|biotite|phlogopite|lepidolite|zinnwaldite|talc|graphite|kaolinite|chlorite|pyrophyllite|vermiculite|mica|illite|montmorillonite/.test(n)) return 'sheet';
+ if(/halite|fluorite|pyrite|galena|sylvite|periclase|magnetite|spinel|chromite/.test(n)) return 'cube';
+ if(/calcite|dolomite|siderite|rhodochrosite|smithsonite|aragonite|magnesite/.test(n)) return 'rhombo';
+ if(/diamond|spinel|magnetite|garnet|corundum/.test(n)) return 'octa';
+ if(/malachite|azurite|goethite|hematite|limonite|prehnite|smithsonite/.test(n)) return 'botryoidal';
+ if(/quartz|beryl|emerald|aquamarine|tourmaline|topaz|zircon|apatite|corundum|titanite|sillimanite|andalusite|spodumene|staurolite/.test(n)) return 'prism';
+ if(/sulfur|gold|silver|copper|platinum|bismuth/.test(n)) return 'massive';
+ if(/zeolite|stilbite|heulandite|thomsonite|wavellite|epidote|vesuvianite/.test(n)) return 'radiating';
+ return 'cluster';
+}
+function mineralIllustration(m, large=false){
+ const [base,light,dark,mid]=mineralPalette(m),shape=mineralShape(m),id='mineralGrad'+(++mineralArtCounter);
+ const seedText=m.en||m.fa;let seed=0;for(let i=0;i<seedText.length;i++)seed=(seed*33+seedText.charCodeAt(i))>>>0;
+ const rand=(n)=>{seed=(seed*1664525+1013904223)>>>0;return seed%n;};
+ const svgStart=`<svg class="${large?'mineral-art-large':'mineral-art-thumb'}" viewBox="0 0 480 280" role="img" aria-label="تصویرسازی رنگی نمونهٔ ${m.fa}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${light}"/><stop offset=".48" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${mid}"/></linearGradient><radialGradient id="${id}bg"><stop stop-color="#435568"/><stop offset="1" stop-color="#101b27"/></radialGradient><filter id="${id}s"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="480" height="280" rx="18" fill="url(#${id}bg)"/><ellipse cx="245" cy="238" rx="175" ry="22" fill="#000" opacity=".38" filter="url(#${id}s)"/>`;
+ const rock=`<path d="M48 220 L65 186 L105 174 L137 185 L174 164 L215 178 L252 163 L290 180 L333 166 L371 187 L414 193 L430 224 L392 247 L90 248 Z" fill="#51565a" stroke="#84919a" stroke-width="3"/><path d="M70 218 L111 190 L150 207 L186 184 L220 205 L267 181 L310 205 L357 185 L404 218 L385 237 L101 238 Z" fill="#77756d" opacity=".7"/>`;
+ let crystals='';
+ function prism(x,y,w,h,tilt=0){return `<g transform="rotate(${tilt} ${x+w/2} ${y+h/2})"><path d="M${x+w*.22} ${y+h*.22} L${x+w*.5} ${y} L${x+w*.78} ${y+h*.22} L${x+w*.78} ${y+h*.78} L${x+w*.5} ${y+h} L${x+w*.22} ${y+h*.78} Z" fill="url(#${id})" stroke="${light}" stroke-width="2.2"/><path d="M${x+w*.22} ${y+h*.22} L${x+w*.5} ${y} L${x+w*.5} ${y+h*.48} L${x+w*.22} ${y+h*.78} Z" fill="${light}" opacity=".46"/><path d="M${x+w*.5} ${y} L${x+w*.78} ${y+h*.22} L${x+w*.78} ${y+h*.78} L${x+w*.5} ${y+h*.48} Z" fill="${dark}" opacity=".5"/><path d="M${x+w*.5} ${y+h*.48} L${x+w*.78} ${y+h*.78} L${x+w*.5} ${y+h} L${x+w*.22} ${y+h*.78} Z" fill="${mid}" opacity=".72"/></g>`;}
+ function cube(x,y,z){return `<g><path d="M${x} ${y} l${z*.55} -${z*.3} l${z*.55} ${z*.3} l-${z*.55} ${z*.32} Z" fill="${light}" stroke="#f5f0dd" stroke-width="2"/><path d="M${x} ${y} l${z*.55} ${z*.32} v${z*.62} l-${z*.55} -${z*.28} Z" fill="url(#${id})" stroke="#f5f0dd" stroke-width="2"/><path d="M${x+z*.55} ${y+z*.32} l${z*.55} -${z*.32} v${z*.66} l-${z*.55} ${z*.28} Z" fill="${dark}" stroke="#f5f0dd" stroke-width="2"/></g>`;}
+ if(shape==='fibrous'){
+   crystals+=`<path d="M90 224 Q170 190 230 210 Q300 188 390 221" fill="none" stroke="${dark}" stroke-width="32" stroke-linecap="round" opacity=".9"/>`;
+   for(let i=0;i<40;i++){let x=105+rand(265),y=206+rand(25),dx=-52+rand(104),dy=-125-rand(70);crystals+=`<path d="M${x} ${y} C${x+dx*.2} ${y+dy*.3} ${x+dx*.8} ${y+dy*.8} ${x+dx} ${y+dy}" fill="none" stroke="${i%4===0?light:(i%3===0?mid:base)}" stroke-width="${1.6+rand(26)/10}" stroke-linecap="round" opacity="${.62+rand(35)/100}"/>`;}
+   for(let i=0;i<8;i++){let x=130+i*29;crystals+=`<path d="M${x} 218 q${-20+rand(40)} -40 ${-18+rand(36)} -83" stroke="${light}" stroke-width="2" opacity=".7" fill="none"/>`;}
+ }else if(shape==='sheet'){
+   for(let i=0;i<6;i++){let y=196-i*15,x=90+i*12;crystals+=`<path d="M${x} ${y} L${x+114} ${y-38} L${x+276} ${y-17} L${x+163} ${y+29} Z" fill="${i%2?mid:'url(#'+id+'b)'}" stroke="${light}" stroke-width="2" opacity="${.58+i*.06}"/>`;}
+   crystals+=`<path d="M122 168 L236 115 L358 135 L245 190 Z" fill="${light}" opacity=".2"/>`;
+ }else if(shape==='tabular'){
+   // بلورهای بسیار ریز، تخت و زرد-قهوه‌ای ایرانیت
+   const plates=[[126,116,56,34,-9],[184,92,48,31,7],[236,129,58,35,-5],[292,99,47,29,11],[330,151,42,26,-7],[157,164,43,25,8]];
+   for(const [x,y,w,h,a] of plates){crystals+=`<g transform="rotate(${a} ${x+w/2} ${y+h/2})"><path d="M${x} ${y+h*.35} L${x+w*.28} ${y} L${x+w} ${y+h*.22} L${x+w*.72} ${y+h} L${x+w*.05} ${y+h*.82} Z" fill="url(#${id})" stroke="${light}" stroke-width="2"/><path d="M${x+w*.28} ${y} L${x+w*.48} ${y+h*.48} L${x+w} ${y+h*.22}" fill="none" stroke="#fff4d8" opacity=".55" stroke-width="2"/></g>`;}
+ }else if(shape==='cube'){
+   crystals+=cube(125,115,82)+cube(220,86,94)+cube(286,150,62)+cube(173,175,52);
+ }else if(shape==='rhombo'){
+   for(let i=0;i<4;i++){let x=112+(i%2)*126,y=83+Math.floor(i/2)*72;crystals+=`<path d="M${x} ${y+28} L${x+50} ${y} L${x+116} ${y+18} L${x+67} ${y+52} Z M${x} ${y+28} L${x} ${y+83} L${x+67} ${y+108} L${x+67} ${y+52} Z M${x+67} ${y+52} L${x+116} ${y+18} L${x+116} ${y+75} L${x+67} ${y+108} Z" fill="url(#${id})" stroke="${light}" stroke-width="2"/><path d="M${x+50} ${y} L${x+67} ${y+52} L${x+116} ${y+18}" fill="none" stroke="#fff" opacity=".38" stroke-width="3"/>`;}
+ }else if(shape==='octa'){
+   crystals+=`<path d="M240 45 L335 137 L240 230 L145 137 Z" fill="url(#${id})" stroke="${light}" stroke-width="3"/><path d="M240 45 L240 137 L145 137 Z" fill="${light}" opacity=".5"/><path d="M240 45 L335 137 L240 137 Z" fill="#fff" opacity=".22"/><path d="M145 137 L240 137 L240 230 Z" fill="${dark}" opacity=".48"/><path d="M335 137 L240 137 L240 230 Z" fill="${mid}" opacity=".75"/>`;
+ }else if(shape==='prism'){
+   crystals+=prism(155,58,90,165,-5)+prism(245,94,68,129,8)+prism(105,133,55,105,-12);
+ }else if(shape==='botryoidal'){
+   for(let i=0;i<18;i++){let x=112+rand(250),y=126+rand(85),r=16+rand(25);crystals+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})" stroke="${light}" stroke-width="2" opacity=".9"/><ellipse cx="${x-r*.3}" cy="${y-r*.35}" rx="${r*.38}" ry="${r*.2}" fill="#fff" opacity=".24"/>`;}
+ }else if(shape==='radiating'){
+   for(let i=0;i<30;i++){let a=i*Math.PI*2/30, x=240+Math.cos(a)*10,y=180+Math.sin(a)*8,x2=240+Math.cos(a)*(90+rand(40)),y2=150+Math.sin(a)*(65+rand(25));crystals+=`<path d="M${x} ${y} L${x2-5} ${y2+9} L${x2+5} ${y2-9} Z" fill="url(#${id})" stroke="${light}" stroke-width="1.2" opacity=".82"/>`;}
+ }else if(shape==='massive'){
+   crystals+=`<path d="M110 200 L118 126 L165 80 L220 93 L260 57 L330 96 L374 159 L350 219 L269 232 L205 217 L153 236 Z" fill="url(#${id})" stroke="${light}" stroke-width="3"/><path d="M118 126 L220 93 L205 217 L110 200 Z M220 93 L330 96 L269 232 L205 217 Z M330 96 L374 159 L350 219 L269 232 Z" fill="${mid}" opacity=".45"/><path d="M145 139 Q220 108 336 171" stroke="${light}" stroke-width="5" opacity=".55" fill="none"/>`;
+ }else{
+   crystals+=prism(145,95,80,125,-12)+cube(225,135,66)+`<path d="M110 194 Q150 124 190 188 T276 170 T370 190" fill="none" stroke="${light}" stroke-width="6" opacity=".4"/>`;
+ }
+ let specks='';for(let i=0;i<35;i++){let x=70+rand(340),y=158+rand(70),r=0.8+rand(18)/10;specks+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?light:dark}" opacity=".42"/>`;}
+ return svgStart+rock+crystals+specks+`<path d="M72 252 Q240 260 407 249" stroke="#cbd2d8" stroke-width="2" opacity=".3" fill="none"/></svg>`;
+}
+function localMineralImageData(m,large=false){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mineralIllustration(m,large));}
+function loadMineralImage(m,img,statusEl){
+ if(!img)return;
+ img.src=localMineralImageData(m,false);
+ img.alt='تصویرسازی رنگی آموزشی از '+m.fa+'؛ این تصویر عکس واقعی نیست.';
+ if(statusEl)statusEl.textContent='تصویرسازی رنگیِ داخلی نمایش داده شد؛ کاملاً آفلاین است و عکس واقعی نیست.';
+}
+const mineralSearchInput=document.getElementById('mineralSearchInput');
+const mineralSearchList=document.getElementById('mineralSearchList');
+const mineralSearchDetail=document.getElementById('mineralSearchDetail');
+let selectedMineral200=-1;
+function renderMineralCatalog(){
+ const q=(mineralSearchInput.value||'').trim().toLocaleLowerCase('fa');
+ const found=mineralCatalog200.map((m,i)=>({m,i})).filter(x=>(x.m.fa+' '+x.m.en+' '+x.m.formula+' '+(x.m.aliases||[]).join(' ')).toLocaleLowerCase('fa').includes(q));
+ document.getElementById('mineralSearchCount').textContent=found.length+' کانی پیدا شد از '+mineralCatalog200.length+' کانی';
+ mineralSearchList.innerHTML=found.map(({m,i})=>{const c=mineralClassification(m);return `<button type="button" class="mineral-search-card ${i===selectedMineral200?'active':''}" data-index="${i}">${mineralIllustration(m,false)}<b>${m.fa}</b><small>${m.en}</small><small>سختی موهس: ${m.hard}</small><small class="mineral-class-mini">${c.kind} · ${c.family}</small></button>`;}).join('');
+ mineralSearchList.querySelectorAll('.mineral-search-card').forEach(b=>b.addEventListener('click',()=>showMineralCatalogItem(Number(b.dataset.index))));
+ if(found.length&&selectedMineral200<0)showMineralCatalogItem(found[0].i);
+ if(!found.length)mineralSearchDetail.innerHTML='<h3>کانی پیدا نشد</h3><p class="hint">نام یا فرمول دیگری را امتحان کن.</p>';
+}
+function showMineralCatalogItem(index){
+ const m=mineralCatalog200[index];if(!m)return;selectedMineral200=index;
+ mineralSearchList.querySelectorAll('.mineral-search-card').forEach(b=>b.classList.toggle('active',Number(b.dataset.index)===index));
+ const asbestos=/asbestos/i.test(m.en);
+ const classification=mineralClassification(m);
+ mineralSearchDetail.innerHTML=`<h3>${m.fa} <span class="hint">(${m.en})</span></h3><div class="mineral-large-art">${mineralIllustration(m,true)}</div><div class="mineral-search-meta"><div class="fact"><small>فرمول شیمیایی</small><strong dir="ltr">${m.formula}</strong></div><div class="fact"><small>سختی موهس</small><strong>${m.hard}</strong></div><div class="fact"><small>ردهٔ کلی</small><strong>${classification.kind}</strong></div><div class="fact"><small>خانوادهٔ کانی</small><strong>${classification.family}</strong></div></div><p>${m.desc}</p><div class="note mineral-class-note"><b>راهنمای رده‌بندی:</b> سیلیکات‌ها بر پایهٔ ساختارهای سیلیسیم-اکسیژن شناخته می‌شوند. کانی‌های غیرسیلیکاتی در خانواده‌هایی مانند کربنات، اکسید، سولفید، سولفات، فسفات، هالید و بورات قرار می‌گیرند. در برخی کانی‌های چندگروهی، خانوادهٔ ساختاریِ اصلی ملاک نمایش است.</div><div class="note">تصویر رنگیِ شماتیک و نزدیک‌سازی‌شده بر اساس شکل و رنگ رایج کانی است؛ عکس واقعیِ یک نمونه نیست. این تصویر و همهٔ اطلاعات فهرست درون همین فایل ذخیره شده‌اند و بدون اینترنت کار می‌کنند.</div>${asbestos?'<div class="note" style="border-right-color:#df8b55"><b>هشدار ایمنی:</b> الیاف آزبست در صورت تنفس خطرناک و سرطان‌زا هستند. این تصویر فقط آموزشی است؛ نمونهٔ واقعی را لمس، خرد، برش یا جابه‌جا نکن.</div>':''}`;
+}
+mineralSearchInput.addEventListener('input',()=>{selectedMineral200=-1;renderMineralCatalog();});
+renderMineralCatalog();
+// تصاویر کانی‌های مرجع موهس: SVGهای رنگی درون خود صفحه قرار می‌گیرند.
+// بنابراین هیچ img src خارجی، بارگذاری اینترنتی یا حافظهٔ مرورگر لازم نیست.
+const originalShowMineral=showMineral;
+showMineral=function(i){
+ originalShowMineral(i);
+ const entry=mineralCatalog200.find(m=>m.en===minerals[i][1]);
+ const artBox=document.querySelector('#mineralDetail .crystal-large');
+ if(entry && artBox){
+   artBox.innerHTML=mineralIllustration(entry,true);
+   artBox.setAttribute('aria-label','تصویرسازی آفلاین کانی '+entry.fa);
+   const classification=mineralClassification(entry);
+   const grid=document.querySelector('#mineralDetail .detail-grid');
+   if(grid)grid.insertAdjacentHTML('beforeend',`<div class="fact"><small>ردهٔ کلی</small><strong>${classification.kind}</strong></div><div class="fact"><small>خانوادهٔ کانی</small><strong>${classification.family}</strong></div>`);
+ }
+};
+document.querySelectorAll('#mohsScale .mineral-card').forEach((card,i)=>{
+ const entry=mineralCatalog200.find(m=>m.en===minerals[i][1]);
+ if(entry){
+   const oldImg=card.querySelector('.mohs-mineral-thumb');
+   const holder=document.createElement('span');
+   holder.className='mohs-local-art';
+   holder.innerHTML=mineralIllustration(entry,false);
+   if(oldImg) oldImg.replaceWith(holder.firstElementChild);
+   else card.insertBefore(holder.firstElementChild,card.firstChild);
+ }
+});
+showMineral(6);
+
+// عنوان و تم انتخابی کاربر
+const themeSelect=document.getElementById("themeSelect");
+const siteNameInput=document.getElementById("siteNameInput");
+try{const savedTheme=localStorage.getItem("parsaChemTheme");const savedName=localStorage.getItem("parsaChemName");if(savedTheme&&["night","light","ocean","forest","violet","sunset"].includes(savedTheme)){document.body.dataset.theme=savedTheme;themeSelect.value=savedTheme;}if(savedName){siteNameInput.value=savedName;document.getElementById("siteTitle").textContent=savedName;}}catch(e){}
+themeSelect.addEventListener("change",()=>{document.body.dataset.theme=themeSelect.value;try{localStorage.setItem("parsaChemTheme",themeSelect.value)}catch(e){}});
+siteNameInput.addEventListener("input",()=>{const name=siteNameInput.value.trim()||"آزمایشگاه شیمی پارسا";document.getElementById("siteTitle").textContent=name;document.title=name;try{localStorage.setItem("parsaChemName",name)}catch(e){}});
+</script>
+</body></html>
